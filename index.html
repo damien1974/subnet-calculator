@@ -377,10 +377,45 @@
 
         .bits-row {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             align-items: center;
-            gap: 0.35rem;
+            gap: 0.3rem;
             font-family: var(--font-mono);
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .octet-group {
+            display: inline-flex;
+            flex-shrink: 0;
+            gap: 2px;
+            background: #ffffff;
+            padding: 3px;
+            border-radius: 7px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .bit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.05rem;
+            height: 1.45rem;
+            font-size: 0.74rem;
+            font-weight: 700;
+            border-radius: 3px;
+            color: #ffffff;
+        }
+
+        .bit-net { background-color: #2563eb; }      /* Μπλε: Αρχικά Network */
+        .bit-sub { background-color: #d97706; }      /* Πορτοκαλί: Δανεισμένα Subnet */
+        .bit-host { background-color: #059669; }     /* Πράσινο: Host */
+
+        .octet-dot {
+            font-weight: 900;
+            color: #94a3b8;
+            font-size: 1rem;
+            flex-shrink: 0;
         }
 
         .octet-group {
@@ -568,9 +603,9 @@
         /* Mobile προσαρμογές */
         @media (max-width: 600px) {
             .bit {
-                width: 1.02rem;
-                height: 1.45rem;
-                font-size: 0.72rem;
+                width: 0.95rem;
+                height: 1.35rem;
+                font-size: 0.68rem;
             }
             .card {
                 padding: 1.15rem;
