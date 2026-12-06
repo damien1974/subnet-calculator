@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Υποδικτύωση IPv4 — Λυμένη Άσκηση Βήμα-Βήμα (Γ' ΕΠΑΛ)</title>
+  <title>Υποδικτύωση IPv4 — Βήμα-Βήμα </title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -95,13 +95,13 @@
 
         <div class="no-print flex flex-wrap gap-2">
           <button onclick="loadPreset('192.168.1.0', 24, 'subnets', 4)" class="px-3.5 py-2 text-xs md:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
-            Παράδειγμα 1: Κλάση Γ (/24) σε 4 υποδίκτυα
+            Παράδειγμα 1: Class C (/24) σε 4 υποδίκτυα
           </button>
           <button onclick="loadPreset('192.168.10.0', 24, 'hosts', 25)" class="px-3.5 py-2 text-xs md:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
-            Παράδειγμα 2: Κλάση Γ (/24) για 25 PC ανά υποδίκτυο
+            Παράδειγμα 2: Class C (/24) για 25 PC ανά υποδίκτυο
           </button>
           <button onclick="loadPreset('172.16.0.0', 16, 'subnets', 8)" class="px-3.5 py-2 text-xs md:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
-            Παράδειγμα 3: Κλάση Β (/16) σε 8 υποδίκτυα
+            Παράδειγμα 3: Class B (/16) σε 8 υποδίκτυα
           </button>
         </div>
       </div>
@@ -143,9 +143,9 @@
             onchange="calculate()"
             class="mono w-full px-4 py-3 text-base rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none"
           >
-            <option value="8">Κλάση Α — /8 (255.0.0.0)</option>
-            <option value="16">Κλάση Β — /16 (255.255.0.0)</option>
-            <option value="24" selected>Κλάση Γ — /24 (255.255.255.0)</option>
+            <option value="8">Class A — /8 (255.0.0.0)</option>
+            <option value="16">Class B — /16 (255.255.0.0)</option>
+            <option value="24" selected>Class C — /24 (255.255.255.0)</option>
           </select>
         </div>
 
@@ -485,9 +485,9 @@
 
       solutionArea.classList.remove('hidden');
 
-      let classNameLabel = 'Κλάση Γ';
-      if (initialCidr === 8) classNameLabel = 'Κλάση Α';
-      if (initialCidr === 16) classNameLabel = 'Κλάση Β';
+      let classNameLabel = 'Class C';
+      if (initialCidr === 8) classNameLabel = 'Class A';
+      if (initialCidr === 16) classNameLabel = 'Class B';
 
       // ΒΗΜΑ 1
       document.getElementById('step1Content').innerHTML = `
