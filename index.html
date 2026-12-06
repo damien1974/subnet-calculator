@@ -95,13 +95,13 @@
 
         <div class="no-print flex flex-wrap gap-2">
           <button onclick="loadPreset('192.168.1.0', 24, 'subnets', 4)" class="px-3.5 py-2 text-xs md:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
-            Παράδειγμα 1: /24 σε 4 υποδίκτυα
+            Παράδειγμα 1: Κλάση Γ (/24) σε 4 υποδίκτυα
           </button>
           <button onclick="loadPreset('192.168.10.0', 24, 'hosts', 25)" class="px-3.5 py-2 text-xs md:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
-            Παράδειγμα 2: /24 για 25 PC ανά υποδίκτυο
+            Παράδειγμα 2: Κλάση Γ (/24) για 25 PC ανά υποδίκτυο
           </button>
           <button onclick="loadPreset('172.16.0.0', 16, 'subnets', 8)" class="px-3.5 py-2 text-xs md:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
-            Παράδειγμα 3: Class B (/16) σε 8 υποδίκτυα
+            Παράδειγμα 3: Κλάση Β (/16) σε 8 υποδίκτυα
           </button>
         </div>
       </div>
@@ -128,6 +128,7 @@
             id="ipInput"
             type="text"
             value="192.168.1.0"
+            oninput="autoDetectClass()"
             placeholder="π.χ. 192.168.1.0"
             class="mono w-full px-4 py-3 text-base rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none"
           />
@@ -135,12 +136,17 @@
 
         <div class="lg:col-span-4">
           <label for="cidrSelect" class="block text-sm font-bold text-slate-700 mb-1.5">
-            2. Αρχική Μάσκα (CIDR)
+            2. Αρχική Μάσκα (Κλάση Δικτύου)
           </label>
           <select
             id="cidrSelect"
+            onchange="calculate()"
             class="mono w-full px-4 py-3 text-base rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none"
-          ></select>
+          >
+            <option value="8">Κλάση Α — /8 (255.0.0.0)</option>
+            <option value="16">Κλάση Β — /16 (255.255.0.0)</option>
+            <option value="24" selected>Κλάση Γ — /24 (255.255.255.0)</option>
+          </select>
         </div>
 
         <div class="lg:col-span-4">
@@ -198,7 +204,7 @@
     <!-- Λύση Βήμα-Βήμα -->
     <main id="solutionArea" class="space-y-7">
 
-      <!-- ΒΗΜΑ 1 (Πλήρες πλάτος) -->
+      <!-- ΒΗΜΑ 1 -->
       <section class="step-card">
         <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-5">
           <span class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 1</span>
@@ -207,7 +213,7 @@
         <div id="step1Content" class="space-y-4 text-slate-700 leading-relaxed text-base"></div>
       </section>
 
-      <!-- ΒΗΜΑ 2 (Πλήρες πλάτος από κάτω) -->
+      <!-- ΒΗΜΑ 2 -->
       <section class="step-card">
         <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-5">
           <span class="px-3.5 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 2</span>
@@ -216,7 +222,7 @@
         <div id="step2Content" class="space-y-4 text-slate-700 leading-relaxed text-base"></div>
       </section>
 
-      <!-- ΒΗΜΑ 3 (Πλήρες πλάτος) -->
+      <!-- ΒΗΜΑ 3 -->
       <section class="step-card">
         <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-5">
           <span class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 3</span>
@@ -225,7 +231,7 @@
         <div id="step3Content" class="space-y-5 text-slate-700 leading-relaxed text-base"></div>
       </section>
 
-      <!-- ΒΗΜΑ 4 (Πλήρες πλάτος) -->
+      <!-- ΒΗΜΑ 4 -->
       <section class="step-card">
         <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-5">
           <span class="px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 4</span>
@@ -234,7 +240,7 @@
         <div id="step4Content" class="space-y-5 text-slate-700 leading-relaxed text-base"></div>
       </section>
 
-      <!-- ΒΗΜΑ 5 (Πλήρες πλάτος) -->
+      <!-- ΒΗΜΑ 5 -->
       <section class="step-card">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-5">
           <div class="flex items-center gap-3">
@@ -301,18 +307,19 @@
       return cidr === 0 ? 0 : (0xffffffff << (32 - cidr)) >>> 0;
     }
 
-    function populateCidrSelect() {
+    function autoDetectClass() {
+      const rawIp = document.getElementById('ipInput').value.trim();
+      const firstOctetStr = rawIp.split('.')[0];
+      if (!/^\d+$/.test(firstOctetStr)) return;
+      const firstOctet = Number(firstOctetStr);
       const select = document.getElementById('cidrSelect');
-      for (let c = 8; c <= 30; c++) {
-        const opt = document.createElement('option');
-        opt.value = c;
-        let classHint = '';
-        if (c === 8) classHint = ' — Προεπιλογή Class A';
-        if (c === 16) classHint = ' — Προεπιλογή Class B';
-        if (c === 24) classHint = ' — Προεπιλογή Class C';
-        opt.textContent = `/${c} (${intToIp(cidrToMaskInt(c))})${classHint}`;
-        if (c === 24) opt.selected = true;
-        select.appendChild(opt);
+
+      if (firstOctet >= 1 && firstOctet <= 126) {
+        select.value = '8';
+      } else if (firstOctet >= 128 && firstOctet <= 191) {
+        select.value = '16';
+      } else if (firstOctet >= 192 && firstOctet <= 223) {
+        select.value = '24';
       }
     }
 
@@ -339,7 +346,7 @@
 
     function loadPreset(ip, cidr, mode, val) {
       document.getElementById('ipInput').value = ip;
-      document.getElementById('cidrSelect').value = cidr;
+      document.getElementById('cidrSelect').value = String(cidr);
       document.getElementById('targetValue').value = val;
       setMode(mode);
     }
@@ -416,7 +423,7 @@
       const networkInt = (ipInt & initialMaskInt) >>> 0;
 
       if (networkInt !== ipInt) {
-        noticeBox.innerHTML = `ℹ️ <strong>Σημείωση:</strong> Η IP <span class="mono font-bold">${intToIp(ipInt)}</span> ανήκει σε συγκεκριμένο υπολογιστή. Για να ξεκινήσουμε την υποδικτύωση, παίρνουμε πρώτα τη <strong>Διεύθυνση Αρχικού Δικτύου</strong>, που είναι η <span class="mono font-bold">${intToIp(networkInt)}/${initialCidr}</span>.`;
+        noticeBox.innerHTML = `ℹ️ <strong>Σημείωση:</strong> Η IP <span class="mono font-bold">${intToIp(ipInt)}</span> ανήκει σε συγκεκριμένο υπολογιστή (τα bits υπολογιστών δεν είναι όλα μηδέν). Για να ξεκινήσουμε την υποδικτύωση, παίρνουμε πρώτα τη <strong>Διεύθυνση Αρχικού Δικτύου</strong>, που είναι η <span class="mono font-bold">${intToIp(networkInt)}/${initialCidr}</span>.`;
         noticeBox.classList.remove('hidden');
       }
 
@@ -478,11 +485,15 @@
 
       solutionArea.classList.remove('hidden');
 
+      let classNameLabel = 'Κλάση Γ';
+      if (initialCidr === 8) classNameLabel = 'Κλάση Α';
+      if (initialCidr === 16) classNameLabel = 'Κλάση Β';
+
       // ΒΗΜΑ 1
       document.getElementById('step1Content').innerHTML = `
         <p>
           Ξεκινάμε με το δίκτυο <span class="mono font-bold text-slate-900">${intToIp(networkInt)}/${initialCidr}</span>
-          (αρχική μάσκα <span class="mono font-bold text-slate-900">${intToIp(initialMaskInt)}</span>).
+          (<strong>${classNameLabel}</strong>, αρχική μάσκα <span class="mono font-bold text-slate-900">${intToIp(initialMaskInt)}</span>).
           Κάθε διεύθυνση IPv4 αποτελείται συνολικά από <strong>32 δυαδικά ψηφία (bits)</strong>, χωρισμένα σε 4 ομάδες των 8 bits (οκτάδες).
         </p>
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
@@ -693,7 +704,6 @@
       }
     }
 
-    populateCidrSelect();
     calculate();
   </script>
 </body>
