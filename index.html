@@ -1,1275 +1,700 @@
 <!DOCTYPE html>
 <html lang="el">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Υποδικτύωση IPv4 Βήμα-Βήμα | Βοήθημα Γ' ΕΠΑΛ</title>
-    <style>
-        :root {
-            --bg-page: #f4f7fb;
-            --bg-card: #ffffff;
-            --text-main: #1e293b;
-            --text-muted: #475569;
-            --text-light: #64748b;
-            --border-color: #dbe3ee;
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --primary-soft: #eff6ff;
-            --amber: #d97706;
-            --amber-bg: #fffbeb;
-            --amber-border: #fde68a;
-            --emerald: #059669;
-            --emerald-bg: #ecfdf5;
-            --emerald-border: #a7f3d0;
-            --red-bg: #fef2f2;
-            --red-border: #fecaca;
-            --red-text: #b91c1c;
-            --shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-            --radius: 16px;
-            --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: var(--font-sans);
-            background-color: var(--bg-page);
-            color: var(--text-main);
-            line-height: 1.6;
-            padding-bottom: 3rem;
-        }
-
-        /* Επικεφαλίδα */
-        header {
-            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-            color: #ffffff;
-            padding: 2rem 1rem;
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
-        }
-
-        header .badge {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.18);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 0.25rem 0.85rem;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.03em;
-            margin-bottom: 0.6rem;
-        }
-
-        header h1 {
-            font-size: clamp(1.45rem, 3vw, 2rem);
-            font-weight: 800;
-            margin-bottom: 0.4rem;
-        }
-
-        header p {
-            max-width: 1100px;
-            margin: 0 auto;
-            font-size: 1.05rem;
-            color: #dbeafe;
-        }
-
-        /* Κεντρικό Container (Πλήρες Πλάτος & Άνετο Φύλλο Εργασίας) */
-        .container {
-            width: 96%;
-            max-width: none;
-            margin: 2rem auto 0;
-            padding: 0 1vw;
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        /* Κάρτες */
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            padding: clamp(1.5rem, 3vw, 2.75rem);
-            box-shadow: var(--shadow);
-        }
-
-        /* Διάταξη 2 στηλών για ευρύχωρες οθόνες */
-        .steps-row-2col {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 2rem;
-            align-items: stretch;
-        }
-
-        @media (max-width: 1150px) {
-            .steps-row-2col {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            margin-bottom: 1.35rem;
-            padding-bottom: 0.95rem;
-            border-bottom: 2px solid #f1f5f9;
-        }
-
-        .step-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--primary);
-            color: #fff;
-            font-weight: 800;
-            font-size: 0.85rem;
-            padding: 0.35rem 0.75rem;
-            border-radius: 10px;
-            white-space: nowrap;
-        }
-
-        .step-badge.amber { background: var(--amber); }
-        .step-badge.emerald { background: var(--emerald); }
-
-        .card-title {
-            font-size: 1.18rem;
-            font-weight: 800;
-            color: #0f172a;
-        }
-
-        /* Έτοιμες Ασκήσεις ΕΠΑΛ */
-        .presets-box {
-            background: #f8fafc;
-            border: 1px dashed #cbd5e1;
-            border-radius: 12px;
-            padding: 0.9rem 1rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .presets-label {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-bottom: 0.6rem;
-            display: block;
-        }
-
-        .presets-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .preset-btn {
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            color: #1e3a8a;
-            font-size: 0.83rem;
-            font-weight: 600;
-            padding: 0.5rem 0.8rem;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            text-align: left;
-        }
-
-        .preset-btn:hover {
-            background: var(--primary-soft);
-            border-color: var(--primary);
-            transform: translateY(-1px);
-        }
-
-        /* Φόρμα Εισόδου */
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.95rem;
-            font-weight: 700;
-            margin-bottom: 0.45rem;
-            color: #1e293b;
-        }
-
-        .form-control {
-            width: 100%;
-            font-family: var(--font-mono);
-            font-size: 1.05rem;
-            padding: 0.8rem 1rem;
-            border: 2px solid #cbd5e1;
-            border-radius: 12px;
-            background: #f8fafc;
-            color: #0f172a;
-            outline: none;
-            transition: border-color 0.15s, background 0.15s;
-        }
-
-        .form-control:focus {
-            border-color: var(--primary);
-            background: #ffffff;
-        }
-
-        .helper-text {
-            font-size: 0.85rem;
-            color: var(--text-light);
-            margin-top: 0.4rem;
-        }
-
-        /* Radio Επιλογές Κριτηρίου */
-        .mode-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 1.25rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-bottom: 0.4rem;
-            color: #1e293b;
-        }
-
-        .form-control {
-            width: 100%;
-            font-family: var(--font-mono);
-            font-size: 1rem;
-            padding: 0.7rem 0.9rem;
-            border: 2px solid #cbd5e1;
-            border-radius: 12px;
-            background: #f8fafc;
-            color: #0f172a;
-            outline: none;
-            transition: border-color 0.15s, background 0.15s;
-        }
-
-        .form-control:focus {
-            border-color: var(--primary);
-            background: #ffffff;
-        }
-
-        .helper-text {
-            font-size: 0.8rem;
-            color: var(--text-light);
-            margin-top: 0.35rem;
-        }
-
-        /* Radio Επιλογές Κριτηρίου */
-        .mode-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 0.85rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .mode-option {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.7rem;
-            padding: 0.95rem 1rem;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            cursor: pointer;
-            background: #ffffff;
-            transition: all 0.15s ease;
-        }
-
-        .mode-option.active {
-            border-color: var(--primary);
-            background: var(--primary-soft);
-        }
-
-        .mode-option input[type="radio"] {
-            margin-top: 0.25rem;
-            width: 1.1rem;
-            height: 1.1rem;
-            accent-color: var(--primary);
-        }
-
-        .mode-title {
-            font-weight: 700;
-            font-size: 0.95rem;
-            display: block;
-            color: #0f172a;
-        }
-
-        .mode-desc {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            display: block;
-            margin-top: 0.15rem;
-        }
-
-        /* Κουμπιά Δράσης */
-        .actions-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            padding-top: 0.5rem;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: #ffffff;
-            border: none;
-            font-size: 1rem;
-            font-weight: 700;
-            padding: 0.85rem 1.6rem;
-            border-radius: 12px;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
-            transition: background 0.15s, transform 0.1s;
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-dark);
-        }
-
-        .btn-primary:active {
-            transform: scale(0.99);
-        }
-
-        .btn-secondary {
-            background: #f1f5f9;
-            color: #334155;
-            border: 1px solid #cbd5e1;
-            font-size: 0.9rem;
-            font-weight: 600;
-            padding: 0.75rem 1.2rem;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: background 0.15s;
-        }
-
-        .btn-secondary:hover {
-            background: #e2e8f0;
-        }
-
-        /* Πλαίσιο Σφάλματος */
-        .error-box {
-            display: none;
-            background: var(--red-bg);
-            border: 1px solid var(--red-border);
-            color: var(--red-text);
-            padding: 0.9rem 1rem;
-            border-radius: 12px;
-            font-size: 0.92rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        /* Εκπαιδευτικά Πλαίσια & Τύποι */
-        .explain-text {
-            font-size: 0.98rem;
-            color: var(--text-main);
-            margin-bottom: 0.9rem;
-        }
-
-        .formula-box {
-            background: #f8fafc;
-            border-left: 4px solid var(--primary);
-            border-top: 1px solid #e2e8f0;
-            border-right: 1px solid #e2e8f0;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 0.95rem 1.1rem;
-            border-radius: 0 12px 12px 0;
-            margin: 0.9rem 0;
-            font-size: 0.96rem;
-        }
-
-        .formula-box.amber {
-            border-left-color: var(--amber);
-            background: var(--amber-bg);
-            border-color: var(--amber-border);
-            border-left-width: 4px;
-        }
-
-        .formula-box.emerald {
-            border-left-color: var(--emerald);
-            background: var(--emerald-bg);
-            border-color: var(--emerald-border);
-            border-left-width: 4px;
-        }
-
-        .math {
-            font-family: var(--font-mono);
-            font-weight: 700;
-            color: #0f172a;
-        }
-
-        /* Οπτικοποίηση 32 Bits */
-        .bits-wrapper {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 1.25rem 1.35rem;
-            margin: 1.1rem 0;
-        }
-
-        .bits-title {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-bottom: 0.75rem;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 0.5rem;
-        }
-
-        .bits-row {
-            display: flex;
-            flex-wrap: nowrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.55rem;
-            font-family: var(--font-mono);
-            overflow-x: auto;
-            padding-bottom: 4px;
-        }
-
-        .octet-group {
-            display: inline-flex;
-            flex: 1 1 0%;
-            justify-content: space-between;
-            gap: 4px;
-            background: #ffffff;
-            padding: 6px 8px;
-            border-radius: 10px;
-            border: 1px solid #cbd5e1;
-            min-width: max-content;
-        }
-
-        .bit {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 1.65rem;
-            height: 2rem;
-            font-size: 0.92rem;
-            font-weight: 700;
-            border-radius: 5px;
-            color: #ffffff;
-        }
-
-        .bit-net { background-color: #2563eb; }      /* Μπλε: Αρχικά Network */
-        .bit-sub { background-color: #d97706; }      /* Πορτοκαλί: Δανεισμένα Subnet */
-        .bit-host { background-color: #059669; }     /* Πράσινο: Host */
-
-        .octet-dot {
-            font-weight: 900;
-            color: #94a3b8;
-            font-size: 1.15rem;
-            flex-shrink: 0;
-        }
-
-        .legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 0.75rem;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--text-muted);
-        }
-
-        .legend-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .legend-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 3px;
-            display: inline-block;
-        }
-
-        /* Πίνακας Βαρών Δυαδικού (128 64 32 16 8 4 2 1) */
-        .weights-table {
-            width: 100%;
-            max-width: 100%;
-            border-collapse: collapse;
-            margin: 1rem 0;
-            font-family: var(--font-mono);
-            font-size: 0.95rem;
-            text-align: center;
-        }
-
-        .weights-table th, .weights-table td {
-            border: 1px solid #cbd5e1;
-            padding: 0.55rem 0.35rem;
-        }
-
-        .weights-table th, .weights-table td {
-            border: 1px solid #cbd5e1;
-            padding: 0.4rem 0.25rem;
-        }
-
-        .weights-table th {
-            background: #e2e8f0;
-            color: #1e293b;
-            font-weight: 700;
-        }
-
-        .weights-table td.on {
-            background: #fef3c7;
-            color: #b45309;
-            font-weight: 800;
-        }
-
-        /* Δύο Μέθοδοι Δίπλα-Δίπλα (Βήμα 4) */
-        .methods-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.5rem;
-            margin-top: 1rem;
-        }
-
-        @media (max-width: 850px) {
-            .methods-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .method-card {
-            border: 1px solid #cbd5e1;
-            border-radius: 14px;
-            padding: 1.35rem;
-            background: #f8fafc;
-        }
-
-        .method-card h4 {
-            font-size: 1rem;
-            font-weight: 800;
-            margin-bottom: 0.5rem;
-            color: #0f172a;
-        }
-
-        .binary-combos {
-            list-style: none;
-            margin-top: 0.6rem;
-            font-family: var(--font-mono);
-            font-size: 0.86rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.35rem;
-        }
-
-        .binary-combos li {
-            background: #ffffff;
-            padding: 0.4rem 0.65rem;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
-        }
-
-        /* Τελικός Πίνακας Υποδικτύων */
-        .table-responsive {
-            width: 100%;
-            overflow-x: auto;
-            border: 1px solid #cbd5e1;
-            border-radius: 12px;
-            margin-top: 0.75rem;
-        }
-
-        table.results-table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 1rem;
-        }
-
-        table.results-table th {
-            background: #f1f5f9;
-            color: #1e293b;
-            font-weight: 800;
-            padding: 1rem 1.25rem;
-            border-bottom: 2px solid #cbd5e1;
-            white-space: nowrap;
-        }
-
-        table.results-table th span {
-            display: block;
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--text-light);
-        }
-
-        table.results-table td {
-            padding: 0.95rem 1.25rem;
-            border-bottom: 1px solid #e2e8f0;
-            font-family: var(--font-mono);
-            white-space: nowrap;
-        }
-
-        table.results-table tr:nth-child(even) {
-            background: #f8fafc;
-        }
-
-        table.results-table tr:hover {
-            background: #eff6ff;
-        }
-
-        .ip-net { color: #1d4ed8; font-weight: 800; }
-        .ip-bcast { color: #b45309; font-weight: 700; }
-        .sub-hint {
-            display: block;
-            font-size: 0.74rem;
-            color: var(--text-light);
-            font-weight: 400;
-        }
-
-        .show-all-wrap {
-            text-align: center;
-            margin-top: 1rem;
-        }
-
-        /* Mobile προσαρμογές */
-        @media (max-width: 600px) {
-            .bit {
-                width: 0.95rem;
-                height: 1.35rem;
-                font-size: 0.68rem;
-            }
-            .card {
-                padding: 1.15rem;
-            }
-        }
-
-        /* Εκτύπωση / PDF Φύλλο Μελέτης */
-        @media print {
-            body { background: #ffffff; padding: 0; }
-            header { background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .no-print { display: none !important; }
-            .card { box-shadow: none; border: 1px solid #94a3b8; break-inside: avoid; }
-            .bit-net, .bit-sub, .bit-host { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Υποδικτύωση IPv4 — Λυμένη Άσκηση Βήμα-Βήμα (Γ' ΕΠΑΛ)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .page-container {
+      width: 96%;
+      margin: 0 auto;
+    }
+    .step-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      padding: 2rem;
+    }
+    .bit-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 6px 2px;
+    }
+    .octet-group {
+      display: flex;
+      gap: 4px;
+      padding: 5px 7px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+    .bit-box {
+      width: 28px;
+      height: 32px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-container {
+        width: 100%;
+      }
+      .step-card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        break-inside: avoid;
+        margin-bottom: 16px;
+        padding: 1.25rem;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen py-6 md:py-10">
+  <div class="page-container space-y-7">
 
-    <header>
-        <div class="badge">ΔΙΚΤΥΑ ΥΠΟΛΟΓΙΣΤΩΝ • Γ' ΕΠΑΛ</div>
-        <h1>Υποδικτύωση (Subnetting) Βήμα-Βήμα</h1>
-        <p>Λυμένες ασκήσεις με απλά λόγια: δες πώς βρίσκουμε τη νέα μάσκα, τα bits που δανειζόμαστε και όλα τα υποδίκτυα, τόσο δυαδικά (0 & 1) όσο και με το «Βήμα».</p>
-    </header>
-
-    <main class="container">
-
-        <!-- ΕΝΟΤΗΤΑ ΕΙΣΟΔΟΥ ΔΕΔΟΜΕΝΩΝ -->
-        <section class="card no-print">
-            <div class="card-header">
-                <span class="step-badge">ΔΕΔΟΜΕΝΑ</span>
-                <h2 class="card-title">Τι δίνει η εκφώνηση της άσκησης;</h2>
-            </div>
-
-            <!-- 3 Έτοιμες Ασκήσεις Τύπου Πανελληνίων ΕΠΑΛ -->
-            <div class="presets-box">
-                <span class="presets-label">📚 Δοκίμασε έτοιμες ασκήσεις (τύπου Πανελληνίων ΕΠΑΛ):</span>
-                <div class="presets-list">
-                    <button type="button" class="preset-btn" onclick="loadExercise('192.168.1.0', 24, 'subnets', 4)">
-                        <strong>Άσκηση 1 (Class C):</strong> 192.168.1.0 /24 → θέλουμε <u>4 υποδίκτυα</u>
-                    </button>
-                    <button type="button" class="preset-btn" onclick="loadExercise('192.168.10.0', 24, 'hosts', 25)">
-                        <strong>Άσκηση 2 (Class C):</strong> 192.168.10.0 /24 → θέλουμε <u>25 υπολογιστές</u>
-                    </button>
-                    <button type="button" class="preset-btn" onclick="loadExercise('172.16.0.0', 16, 'subnets', 6)">
-                        <strong>Άσκηση 3 (Class B):</strong> 172.16.0.0 /16 → θέλουμε <u>6 υποδίκτυα</u>
-                    </button>
-                </div>
-            </div>
-
-            <form id="exerciseForm" novalidate>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="ipAddress">1. Αρχική Διεύθυνση IP Δικτύου:</label>
-                        <input type="text" id="ipAddress" class="form-control" value="192.168.1.0" placeholder="π.χ. 192.168.1.0">
-                        <div class="helper-text" id="ipLiveHint">Αναγνωρίστηκε: Κλάση C (Δίκτυο 192.168.1.0)</div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="initialCidr">2. Αρχική Μάσκα / Πρόθεμα (CIDR):</label>
-                        <select id="initialCidr" class="form-control"></select>
-                        <div class="helper-text">Στα ΕΠΑΛ: Class A = /8, Class B = /16, Class C = /24</div>
-                    </div>
-                </div>
-
-                <div class="form-group" style="margin-bottom: 0.5rem;">
-                    <label>3. Τι μας ζητάει να βρούμε η άσκηση;</label>
-                </div>
-
-                <div class="mode-grid">
-                    <label class="mode-option active" id="optSubnets">
-                        <input type="radio" name="calcMode" value="subnets" checked>
-                        <div>
-                            <span class="mode-title">Συγκεκριμένο αριθμό Υποδικτύων</span>
-                            <span class="mode-desc">π.χ. «Να χωριστεί το δίκτυο σε 4 υποδίκτυα»</span>
-                        </div>
-                    </label>
-
-                    <label class="mode-option" id="optHosts">
-                        <input type="radio" name="calcMode" value="hosts">
-                        <div>
-                            <span class="mode-title">Υπολογιστές (Hosts) ανά υποδίκτυο</span>
-                            <span class="mode-desc">π.χ. «Κάθε υποδίκτυο να χωράει 25 υπολογιστές»</span>
-                        </div>
-                    </label>
-                </div>
-
-                <div class="form-group" style="max-width: 320px; margin-bottom: 1.25rem;">
-                    <label for="targetNumber" id="targetNumberLabel">4. Πόσα υποδίκτυα ζητάει;</label>
-                    <input type="number" id="targetNumber" class="form-control" value="4" min="1" max="16777214">
-                </div>
-
-                <div id="errorBox" class="error-box"></div>
-
-                <div class="actions-row">
-                    <button type="submit" class="btn-primary">Λύσε την Άσκηση Βήμα-Βήμα</button>
-                    <button type="button" class="btn-secondary" onclick="window.print()">🖨️ Εκτύπωση / PDF</button>
-                </div>
-            </form>
-        </section>
-
-        <!-- ΠΕΡΙΟΧΗ ΛΥΜΕΝΗΣ ΑΣΚΗΣΗΣ -->
-        <div id="solutionArea" style="display: flex; flex-direction: column; gap: 2rem;">
-            <!-- Γεμίζει δυναμικά με τα 5 εκπαιδευτικά βήματα -->
+    <!-- Header -->
+    <header class="bg-white border border-slate-300 rounded-2xl p-6 md:p-8 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <span class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full mb-2">
+            Γ' ΕΠΑΛ • Δίκτυα Υπολογιστών
+          </span>
+          <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Υποδικτύωση IPv4 — Λυμένη Άσκηση Βήμα-Βήμα
+          </h1>
+          <p class="text-slate-600 mt-1 text-sm md:text-base">
+            Γράψε τα δεδομένα της άσκησης και δες αναλυτικά τη λύση τόσο με <strong>0 και 1 (Δυαδική)</strong> όσο και με το <strong>Βήμα (Δεκαδική)</strong>.
+          </p>
         </div>
 
+        <div class="no-print flex flex-wrap gap-2">
+          <button onclick="loadPreset('192.168.1.0', 24, 'subnets', 4)" class="px-3.5 py-2 text-xs md:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
+            Παράδειγμα 1: /24 σε 4 υποδίκτυα
+          </button>
+          <button onclick="loadPreset('192.168.10.0', 24, 'hosts', 25)" class="px-3.5 py-2 text-xs md:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
+            Παράδειγμα 2: /24 για 25 PC ανά υποδίκτυο
+          </button>
+          <button onclick="loadPreset('172.16.0.0', 16, 'subnets', 8)" class="px-3.5 py-2 text-xs md:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
+            Παράδειγμα 3: Class B (/16) σε 8 υποδίκτυα
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Δεδομένα Άσκησης -->
+    <section class="step-card no-print">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
+        <h2 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-slate-900 text-white text-sm font-bold inline-flex items-center justify-center">✎</span>
+          Δεδομένα Άσκησης
+        </h2>
+        <button onclick="window.print()" class="px-4 py-2 text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
+          🖨️ Εκτύπωση / Αποθήκευση PDF
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        <div class="lg:col-span-4">
+          <label for="ipInput" class="block text-sm font-bold text-slate-700 mb-1.5">
+            1. Αρχική Διεύθυνση IP Δικτύου
+          </label>
+          <input
+            id="ipInput"
+            type="text"
+            value="192.168.1.0"
+            placeholder="π.χ. 192.168.1.0"
+            class="mono w-full px-4 py-3 text-base rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none"
+          />
+        </div>
+
+        <div class="lg:col-span-4">
+          <label for="cidrSelect" class="block text-sm font-bold text-slate-700 mb-1.5">
+            2. Αρχική Μάσκα (CIDR)
+          </label>
+          <select
+            id="cidrSelect"
+            class="mono w-full px-4 py-3 text-base rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none"
+          ></select>
+        </div>
+
+        <div class="lg:col-span-4">
+          <label class="block text-sm font-bold text-slate-700 mb-1.5">
+            3. Τι ζητάει η άσκηση;
+          </label>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              id="modeSubnetsBtn"
+              type="button"
+              onclick="setMode('subnets')"
+              class="px-3 py-3 text-sm font-bold rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-800 transition"
+            >
+              Αριθμό Υποδικτύων
+            </button>
+            <button
+              id="modeHostsBtn"
+              type="button"
+              onclick="setMode('hosts')"
+              class="px-3 py-3 text-sm font-bold rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition"
+            >
+              Υπολογιστές (Hosts)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <label id="targetLabel" for="targetValue" class="text-sm md:text-base font-bold text-slate-800">
+            Πόσα υποδίκτυα θέλουμε να φτιάξουμε;
+          </label>
+          <input
+            id="targetValue"
+            type="number"
+            min="1"
+            value="4"
+            class="mono w-36 px-4 py-2.5 text-base font-bold rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none"
+          />
+        </div>
+
+        <button
+          type="button"
+          onclick="calculate()"
+          class="px-7 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-sm transition"
+        >
+          Λύσε την Άσκηση Βήμα-Βήμα
+        </button>
+      </div>
+
+      <div id="errorBox" class="hidden mt-4 p-4 rounded-xl bg-red-50 border border-red-300 text-red-800 text-sm font-medium"></div>
+      <div id="noticeBox" class="hidden mt-4 p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-sm"></div>
+    </section>
+
+    <!-- Λύση Βήμα-Βήμα -->
+    <main id="solutionArea" class="space-y-7">
+
+      <!-- ΒΗΜΑ 1 (Πλήρες πλάτος) -->
+      <section class="step-card">
+        <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-5">
+          <span class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 1</span>
+          <h2 class="text-xl font-bold text-slate-900">Τι έχουμε στην αρχή; (Αναγνώριση Δικτύου)</h2>
+        </div>
+        <div id="step1Content" class="space-y-4 text-slate-700 leading-relaxed text-base"></div>
+      </section>
+
+      <!-- ΒΗΜΑ 2 (Πλήρες πλάτος από κάτω) -->
+      <section class="step-card">
+        <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-5">
+          <span class="px-3.5 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 2</span>
+          <h2 class="text-xl font-bold text-slate-900">Πόσα bits «δανειζόμαστε»; (Υπολογισμός n και h)</h2>
+        </div>
+        <div id="step2Content" class="space-y-4 text-slate-700 leading-relaxed text-base"></div>
+      </section>
+
+      <!-- ΒΗΜΑ 3 (Πλήρες πλάτος) -->
+      <section class="step-card">
+        <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-5">
+          <span class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 3</span>
+          <h2 class="text-xl font-bold text-slate-900">Ποια είναι η Νέα Μάσκα Υποδικτύου;</h2>
+        </div>
+        <div id="step3Content" class="space-y-5 text-slate-700 leading-relaxed text-base"></div>
+      </section>
+
+      <!-- ΒΗΜΑ 4 (Πλήρες πλάτος) -->
+      <section class="step-card">
+        <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-5">
+          <span class="px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 4</span>
+          <h2 class="text-xl font-bold text-slate-900">Πώς βρίσκουμε τα υποδίκτυα; (Και οι 2 μέθοδοι)</h2>
+        </div>
+        <div id="step4Content" class="space-y-5 text-slate-700 leading-relaxed text-base"></div>
+      </section>
+
+      <!-- ΒΗΜΑ 5 (Πλήρες πλάτος) -->
+      <section class="step-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-5">
+          <div class="flex items-center gap-3">
+            <span class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 5</span>
+            <h2 class="text-xl font-bold text-slate-900">Τελικός Πίνακας Υποδικτύων</h2>
+          </div>
+          <span id="tableSubtitle" class="text-sm font-semibold text-slate-500"></span>
+        </div>
+
+        <p class="text-base text-slate-600 mb-4">
+          Για κάθε υποδίκτυο ισχύει πάντα ο κανόνας:
+          <strong>Πρώτος Υπολογιστής</strong> = Διεύθυνση Δικτύου + 1,
+          <strong>Broadcast</strong> = Επόμενο Δίκτυο − 1,
+          <strong>Τελευταίος Υπολογιστής</strong> = Broadcast − 1.
+        </p>
+
+        <div class="overflow-x-auto border border-slate-300 rounded-xl">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-300 text-xs md:text-sm font-bold text-slate-700 uppercase">
+                <th class="py-3.5 px-4">#</th>
+                <th class="py-3.5 px-4">Διεύθυνση Υποδικτύου (Network ID)</th>
+                <th class="py-3.5 px-4">1ος Υπολογιστής (First Host)</th>
+                <th class="py-3.5 px-4">Τελευταίος Υπολογιστής (Last Host)</th>
+                <th class="py-3.5 px-4">Εκπομπή (Broadcast)</th>
+              </tr>
+            </thead>
+            <tbody id="subnetsTableBody" class="mono text-sm md:text-base divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+
+        <div id="tableLimitNote" class="hidden mt-4 p-4 rounded-xl bg-slate-100 text-slate-700 text-sm"></div>
+      </section>
+
     </main>
+  </div>
 
-    <script>
-        // ============================================================
-        // ΒΟΗΘΗΤΙΚΕΣ ΣΥΝΑΡΤΗΣΕΙΣ ΜΕΤΑΤΡΟΠΩΝ IPv4
-        // ============================================================
-        function isValidIPv4(ip) {
-            const parts = ip.trim().split('.');
-            if (parts.length !== 4) return false;
-            return parts.every(p => {
-                if (!/^\d+$/.test(p)) return false;
-                if (p.length > 1 && p.startsWith('0')) return false;
-                const n = Number(p);
-                return n >= 0 && n <= 255;
-            });
+  <script>
+    let currentMode = 'subnets';
+
+    function intToIp(num) {
+      return [
+        (num >>> 24) & 255,
+        (num >>> 16) & 255,
+        (num >>> 8) & 255,
+        num & 255
+      ].join('.');
+    }
+
+    function ipToInt(ipStr) {
+      const parts = ipStr.trim().split('.');
+      if (parts.length !== 4) return null;
+      let result = 0;
+      for (let i = 0; i < 4; i++) {
+        if (!/^\d+$/.test(parts[i])) return null;
+        const n = Number(parts[i]);
+        if (n < 0 || n > 255) return null;
+        result = (result << 8) | n;
+      }
+      return result >>> 0;
+    }
+
+    function cidrToMaskInt(cidr) {
+      return cidr === 0 ? 0 : (0xffffffff << (32 - cidr)) >>> 0;
+    }
+
+    function populateCidrSelect() {
+      const select = document.getElementById('cidrSelect');
+      for (let c = 8; c <= 30; c++) {
+        const opt = document.createElement('option');
+        opt.value = c;
+        let classHint = '';
+        if (c === 8) classHint = ' — Προεπιλογή Class A';
+        if (c === 16) classHint = ' — Προεπιλογή Class B';
+        if (c === 24) classHint = ' — Προεπιλογή Class C';
+        opt.textContent = `/${c} (${intToIp(cidrToMaskInt(c))})${classHint}`;
+        if (c === 24) opt.selected = true;
+        select.appendChild(opt);
+      }
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      const btnSub = document.getElementById('modeSubnetsBtn');
+      const btnHost = document.getElementById('modeHostsBtn');
+      const label = document.getElementById('targetLabel');
+      const input = document.getElementById('targetValue');
+
+      if (mode === 'subnets') {
+        btnSub.className = 'px-3 py-3 text-sm font-bold rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-800 transition';
+        btnHost.className = 'px-3 py-3 text-sm font-bold rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition';
+        label.textContent = 'Πόσα υποδίκτυα θέλουμε να φτιάξουμε;';
+        if (Number(input.value) > 16) input.value = 4;
+      } else {
+        btnHost.className = 'px-3 py-3 text-sm font-bold rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-800 transition';
+        btnSub.className = 'px-3 py-3 text-sm font-bold rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition';
+        label.textContent = 'Πόσους υπολογιστές (hosts) θέλουμε σε κάθε υποδίκτυο;';
+        if (Number(input.value) < 10) input.value = 30;
+      }
+      calculate();
+    }
+
+    function loadPreset(ip, cidr, mode, val) {
+      document.getElementById('ipInput').value = ip;
+      document.getElementById('cidrSelect').value = cidr;
+      document.getElementById('targetValue').value = val;
+      setMode(mode);
+    }
+
+    function renderBitsVisual(initialCidr, newCidr) {
+      let html = '<div class="bit-row">';
+      for (let oct = 0; oct < 4; oct++) {
+        html += '<div class="octet-group">';
+        for (let b = 0; b < 8; b++) {
+          const idx = oct * 8 + b;
+          const isOne = idx < newCidr;
+          let bg = 'bg-emerald-600 text-white';
+          if (idx < initialCidr) {
+            bg = 'bg-blue-600 text-white';
+          } else if (idx < newCidr) {
+            bg = 'bg-amber-500 text-white';
+          }
+          html += `<span class="mono bit-box ${bg}">${isOne ? '1' : '0'}</span>`;
+        }
+        html += '</div>';
+        if (oct < 3) {
+          html += '<span class="mono font-extrabold text-slate-400 text-lg">.</span>';
+        }
+      }
+      html += '</div>';
+      return html;
+    }
+
+    function renderOctetWeightsTable(octetBinary) {
+      const weights = [128, 64, 32, 16, 8, 4, 2, 1];
+      let headerCells = '';
+      let bitCells = '';
+      for (let i = 0; i < 8; i++) {
+        const bit = octetBinary[i];
+        headerCells += `<th class="py-2 px-3 border border-slate-300 bg-slate-100 text-center text-xs md:text-sm font-bold text-slate-700">${weights[i]}</th>`;
+        bitCells += `<td class="mono py-2 px-3 border border-slate-300 text-center text-sm md:text-base font-bold ${bit === '1' ? 'bg-amber-100 text-amber-900' : 'bg-white text-slate-400'}">${bit}</td>`;
+      }
+      return `
+        <table class="border-collapse my-2 w-full max-w-2xl">
+          <thead><tr>${headerCells}</tr></thead>
+          <tbody><tr>${bitCells}</tr></tbody>
+        </table>
+      `;
+    }
+
+    function calculate() {
+      const errorBox = document.getElementById('errorBox');
+      const noticeBox = document.getElementById('noticeBox');
+      const solutionArea = document.getElementById('solutionArea');
+
+      errorBox.classList.add('hidden');
+      noticeBox.classList.add('hidden');
+
+      const rawIp = document.getElementById('ipInput').value;
+      const ipInt = ipToInt(rawIp);
+      const initialCidr = Number(document.getElementById('cidrSelect').value);
+      const targetVal = Number(document.getElementById('targetValue').value);
+
+      if (ipInt === null) {
+        errorBox.textContent = '⚠️ Η διεύθυνση IP δεν είναι σωστή. Γράψε 4 αριθμούς από 0 έως 255 χωρισμένους με τελείες (π.χ. 192.168.1.0).';
+        errorBox.classList.remove('hidden');
+        solutionArea.classList.add('hidden');
+        return;
+      }
+
+      if (!Number.isInteger(targetVal) || targetVal < 1) {
+        errorBox.textContent = '⚠️ Δώσε έναν θετικό ακέραιο αριθμό (τουλάχιστον 1) για υποδίκτυα ή υπολογιστές.';
+        errorBox.classList.remove('hidden');
+        solutionArea.classList.add('hidden');
+        return;
+      }
+
+      const initialMaskInt = cidrToMaskInt(initialCidr);
+      const networkInt = (ipInt & initialMaskInt) >>> 0;
+
+      if (networkInt !== ipInt) {
+        noticeBox.innerHTML = `ℹ️ <strong>Σημείωση:</strong> Η IP <span class="mono font-bold">${intToIp(ipInt)}</span> ανήκει σε συγκεκριμένο υπολογιστή. Για να ξεκινήσουμε την υποδικτύωση, παίρνουμε πρώτα τη <strong>Διεύθυνση Αρχικού Δικτύου</strong>, που είναι η <span class="mono font-bold">${intToIp(networkInt)}/${initialCidr}</span>.`;
+        noticeBox.classList.remove('hidden');
+      }
+
+      const availableHostBits = 32 - initialCidr;
+      let borrowedBits = 0; // n
+      let remainingHostBits = 0; // h
+      let trialsHtml = '';
+
+      if (currentMode === 'subnets') {
+        const maxSubnets = Math.pow(2, availableHostBits - 2);
+        if (targetVal > maxSubnets) {
+          errorBox.textContent = `⚠️ Δεν φτάνουν τα διαθέσιμα bits για ${targetVal} υποδίκτυα! Με αρχική μάσκα /${initialCidr} μπορούμε να φτιάξουμε το πολύ ${maxSubnets.toLocaleString('el-GR')} υποδίκτυα (ώστε κάθε υποδίκτυο να έχει τουλάχιστον 2 υπολογιστές).`;
+          errorBox.classList.remove('hidden');
+          solutionArea.classList.add('hidden');
+          return;
         }
 
-        function ipToInt(ip) {
-            const p = ip.trim().split('.').map(Number);
-            return (((p[0] << 24) >>> 0) + ((p[1] << 16) >>> 0) + ((p[2] << 8) >>> 0) + (p[3] >>> 0)) >>> 0;
+        const trials = [];
+        for (let n = 1; n <= availableHostBits - 2; n++) {
+          const val = Math.pow(2, n);
+          if (val < targetVal) {
+            trials.push(`2<sup>${n}</sup> = ${val} ❌ (λίγα)`);
+          } else {
+            trials.push(`2<sup>${n}</sup> = ${val} ✅ (μας φτάνει!)`);
+            borrowedBits = n;
+            break;
+          }
+        }
+        remainingHostBits = availableHostBits - borrowedBits;
+        trialsHtml = trials.join(' &nbsp;|&nbsp; ');
+      } else {
+        const maxHosts = Math.pow(2, availableHostBits - 1) - 2;
+        if (targetVal > maxHosts) {
+          errorBox.textContent = `⚠️ Δεν χωράνε ${targetVal} υπολογιστές σε υποδίκτυο! Με αρχική μάσκα /${initialCidr}, το μέγιστο είναι ${maxHosts.toLocaleString('el-GR')} υπολογιστές ανά υποδίκτυο.`;
+          errorBox.classList.remove('hidden');
+          solutionArea.classList.add('hidden');
+          return;
         }
 
-        function intToIp(num) {
-            return [
-                (num >>> 24) & 255,
-                (num >>> 16) & 255,
-                (num >>> 8) & 255,
-                num & 255
-            ].join('.');
+        const trials = [];
+        for (let h = 2; h <= availableHostBits - 1; h++) {
+          const val = Math.pow(2, h) - 2;
+          if (val < targetVal) {
+            trials.push(`2<sup>${h}</sup> − 2 = ${val} ❌ (λίγοι)`);
+          } else {
+            trials.push(`2<sup>${h}</sup> − 2 = ${val} ✅ (μας φτάνουν!)`);
+            remainingHostBits = h;
+            break;
+          }
         }
+        borrowedBits = availableHostBits - remainingHostBits;
+        trialsHtml = trials.join(' &nbsp;|&nbsp; ');
+      }
 
-        function cidrToMaskInt(cidr) {
-            return cidr === 0 ? 0 : (0xFFFFFFFF << (32 - cidr)) >>> 0;
+      const newCidr = initialCidr + borrowedBits;
+      const newMaskInt = cidrToMaskInt(newCidr);
+      const totalSubnets = Math.pow(2, borrowedBits);
+      const usableHosts = Math.pow(2, remainingHostBits) - 2;
+
+      solutionArea.classList.remove('hidden');
+
+      // ΒΗΜΑ 1
+      document.getElementById('step1Content').innerHTML = `
+        <p>
+          Ξεκινάμε με το δίκτυο <span class="mono font-bold text-slate-900">${intToIp(networkInt)}/${initialCidr}</span>
+          (αρχική μάσκα <span class="mono font-bold text-slate-900">${intToIp(initialMaskInt)}</span>).
+          Κάθε διεύθυνση IPv4 αποτελείται συνολικά από <strong>32 δυαδικά ψηφία (bits)</strong>, χωρισμένα σε 4 ομάδες των 8 bits (οκτάδες).
+        </p>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+          <div>• Το <span class="mono font-bold">/${initialCidr}</span> μάς λέει ότι τα πρώτα <strong>${initialCidr} bits</strong> είναι <strong>κλειδωμένα για το Δίκτυο</strong> (είναι <span class="mono font-bold">1</span> στη μάσκα).</div>
+          <div>• Τα υπόλοιπα <strong>32 − ${initialCidr} = ${availableHostBits} bits</strong> είναι <strong>ελεύθερα για τους Υπολογιστές</strong> (είναι <span class="mono font-bold">0</span> στη μάσκα).</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-bold text-slate-700">Αρχική Μάσκα (${intToIp(initialMaskInt)}) σε δυαδική μορφή:</span>
+            <span class="mono text-sm font-bold text-slate-700">/${initialCidr}</span>
+          </div>
+          ${renderBitsVisual(initialCidr, initialCidr)}
+          <div class="flex flex-wrap gap-5 mt-3 text-sm font-semibold">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-blue-600 inline-block"></span> Αρχικά bits Δικτύου (${initialCidr})</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span> Ελεύθερα bits Υπολογιστών (${availableHostBits})</span>
+          </div>
+        </div>
+      `;
+
+      // ΒΗΜΑ 2
+      if (currentMode === 'subnets') {
+        document.getElementById('step2Content').innerHTML = `
+          <p>
+            Η άσκηση ζητάει τουλάχιστον <strong>${targetVal} υποδίκτυα</strong>. Για να φτιάξουμε υποδίκτυα, πρέπει να «δανειστούμε» <strong>n</strong> bits από το πράσινο κομμάτι των υπολογιστών, χρησιμοποιώντας τον τύπο:
+          </p>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+            <div class="mono font-bold text-slate-900 mb-2">Τύπος Υποδικτύων: &nbsp; 2<sup>n</sup> ≥ Ζητούμενα Υποδίκτυα &nbsp;⇒&nbsp; 2<sup>n</sup> ≥ ${targetVal}</div>
+            <div class="text-sm text-slate-700 mb-1">Δοκιμάζουμε δυνάμεις του 2 μέχρι να καλύψουμε το ${targetVal}:</div>
+            <div class="mono font-bold text-slate-900">${trialsHtml}</div>
+          </div>
+          <p>
+            Άρα δανειζόμαστε <strong>n = ${borrowedBits} bits</strong> για τα υποδίκτυα, και μας μένουν <strong>h = ${availableHostBits} − ${borrowedBits} = ${remainingHostBits} bits</strong> για τους υπολογιστές!
+          </p>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm md:text-base">
+            <div class="font-bold text-emerald-900 mb-1">Τι πετύχαμε τελικά:</div>
+            <div>• Θα δημιουργηθούν <strong>2<sup>${borrowedBits}</sup> = ${totalSubnets.toLocaleString('el-GR')}</strong> υποδίκτυα.</div>
+            <div>• Κάθε υποδίκτυο θα χωράει <strong>2<sup>${remainingHostBits}</sup> − 2 = ${usableHosts.toLocaleString('el-GR')}</strong> ωφέλιμους υπολογιστές <span class="text-slate-600">(αφαιρούμε 2 διευθύνσεις: τη διεύθυνση δικτύου και το broadcast)</span>.</div>
+          </div>
+        `;
+      } else {
+        document.getElementById('step2Content').innerHTML = `
+          <p>
+            Η άσκηση ζητάει τουλάχιστον <strong>${targetVal} υπολογιστές</strong> σε κάθε υποδίκτυο. Πρώτα βρίσκουμε πόσα bits (<strong>h</strong>) πρέπει να κρατήσουμε ελεύθερα για τους υπολογιστές, χρησιμοποιώντας τον τύπο:
+          </p>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+            <div class="mono font-bold text-slate-900 mb-2">Τύπος Υπολογιστών: &nbsp; 2<sup>h</sup> − 2 ≥ Ζητούμενοι Υπολογιστές &nbsp;⇒&nbsp; 2<sup>h</sup> − 2 ≥ ${targetVal}</div>
+            <div class="text-sm text-slate-700 mb-1">Δοκιμάζουμε δυνάμεις του 2 (αφαιρώντας πάντα 2 για Δίκτυο και Broadcast):</div>
+            <div class="mono font-bold text-slate-900">${trialsHtml}</div>
+          </div>
+          <p>
+            Άρα κρατάμε <strong>h = ${remainingHostBits} bits</strong> για τους υπολογιστές, οπότε τα υπόλοιπα <strong>n = ${availableHostBits} − ${remainingHostBits} = ${borrowedBits} bits</strong> τα δανειζόμαστε για τα υποδίκτυα!
+          </p>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm md:text-base">
+            <div class="font-bold text-emerald-900 mb-1">Τι πετύχαμε τελικά:</div>
+            <div>• Κάθε υποδίκτυο χωράει <strong>2<sup>${remainingHostBits}</sup> − 2 = ${usableHosts.toLocaleString('el-GR')}</strong> ωφέλιμους υπολογιστές (≥ ${targetVal} που ζητήθηκαν).</div>
+            <div>• Συνολικά δημιουργούνται <strong>2<sup>${borrowedBits}</sup> = ${totalSubnets.toLocaleString('el-GR')}</strong> υποδίκτυα.</div>
+          </div>
+        `;
+      }
+
+      // ΒΗΜΑ 3
+      const changedOctetIndex = Math.floor((newCidr - 1) / 8);
+      const octetNames = ['1η οκτάδα', '2η οκτάδα', '3η οκτάδα', '4η οκτάδα'];
+      const newMaskOctets = [
+        (newMaskInt >>> 24) & 255,
+        (newMaskInt >>> 16) & 255,
+        (newMaskInt >>> 8) & 255,
+        newMaskInt & 255
+      ];
+      const changedOctetVal = newMaskOctets[changedOctetIndex];
+      const changedOctetBin = changedOctetVal.toString(2).padStart(8, '0');
+      const weights = [128, 64, 32, 16, 8, 4, 2, 1];
+      const activeWeights = weights.filter((_, idx) => changedOctetBin[idx] === '1');
+      const sumFormula = activeWeights.length > 0 ? activeWeights.join(' + ') + ' = ' + changedOctetVal : '0';
+
+      document.getElementById('step3Content').innerHTML = `
+        <p>
+          Προσθέτουμε τα <strong>${borrowedBits} δανεισμένα bits</strong> (πορτοκαλί) στο αρχικό πρόθεμα:
+          <span class="mono font-bold">/${initialCidr} + ${borrowedBits} = /${newCidr}</span>.
+          Αυτά τα ${borrowedBits} bits γίνονται <span class="mono font-bold">1</span> στη νέα μάσκα:
+        </p>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-bold text-slate-700">Νέα Μάσκα (${intToIp(newMaskInt)}) σε δυαδική μορφή:</span>
+            <span class="mono text-sm font-bold text-slate-700">/${newCidr}</span>
+          </div>
+          ${renderBitsVisual(initialCidr, newCidr)}
+          <div class="flex flex-wrap gap-5 mt-3 text-sm font-semibold">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-blue-600 inline-block"></span> Αρχικά bits Δικτύου (${initialCidr})</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amber-500 inline-block"></span> Δανεισμένα bits Υποδικτύων (${borrowedBits})</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span> Ελεύθερα bits Υπολογιστών (${remainingHostBits})</span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <p class="font-bold text-slate-900">Πώς μετατρέπουμε την ${octetNames[changedOctetIndex]} (<span class="mono">${changedOctetBin}</span>) σε δεκαδικό αριθμό;</p>
+          <p>Προσθέτουμε τις αξίες των θέσεων που έχουν <span class="mono font-bold">1</span>:</p>
+          ${renderOctetWeightsTable(changedOctetBin)}
+          <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-xl text-base">
+            Άρα στην <strong>${octetNames[changedOctetIndex]}</strong> έχουμε: <span class="mono font-bold">${sumFormula}</span>.<br />
+            Επομένως, η <strong>Νέα Μάσκα Υποδικτύου</strong> είναι: <span class="mono font-bold text-blue-800 text-lg">${intToIp(newMaskInt)}</span> (ή <span class="mono font-bold">/${newCidr}</span>).
+          </div>
+        </div>
+      `;
+
+      // ΒΗΜΑ 4
+      const stepSize = 256 - changedOctetVal;
+      const sampleCount = Math.min(totalSubnets, 4);
+      let decimalSeq = [];
+      for (let i = 0; i < sampleCount; i++) {
+        decimalSeq.push(i * stepSize);
+      }
+      if (totalSubnets > 4) decimalSeq.push('...');
+
+      let binaryCombosHtml = '';
+      if (borrowedBits <= 4) {
+        const rows = [];
+        for (let i = 0; i < totalSubnets; i++) {
+          const combo = i.toString(2).padStart(borrowedBits, '0');
+          const paddedOctet = combo.padEnd(8, '0');
+          const decVal = parseInt(paddedOctet, 2);
+          rows.push(`<div class="mono text-sm">Υποδίκτυο ${i + 1}: <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">${combo}</span>${'0'.repeat(8 - borrowedBits)}<sub>(2)</sub> = <strong>${decVal}</strong></div>`);
         }
-
-        function intToBin32(num) {
-            return (num >>> 0).toString(2).padStart(32, '0');
+        binaryCombosHtml = rows.join('');
+      } else {
+        for (let i = 0; i < 3; i++) {
+          const combo = i.toString(2).padStart(borrowedBits, '0');
+          const decVal = (i * stepSize) % 256;
+          binaryCombosHtml += `<div class="mono text-sm">Υποδίκτυο ${i + 1}: συνδυασμός <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">${combo}</span> → τιμή <strong>${decVal}</strong></div>`;
         }
+        binaryCombosHtml += `<div class="text-sm text-slate-500 mt-1">...και συνεχίζουμε με όλους τους ${totalSubnets} δυαδικούς συνδυασμούς.</div>`;
+      }
 
-        function getIpClassName(firstOctet) {
-            if (firstOctet >= 1 && firstOctet <= 126) return 'Κλάση A (προεπιλογή /8)';
-            if (firstOctet === 127) return 'Loopback (127.0.0.0)';
-            if (firstOctet >= 128 && firstOctet <= 191) return 'Κλάση B (προεπιλογή /16)';
-            if (firstOctet >= 192 && firstOctet <= 223) return 'Κλάση C (προεπιλογή /24)';
-            return 'Κλάση D/E';
-        }
+      document.getElementById('step4Content').innerHTML = `
+        <p>
+          Επειδή τα δανεισμένα bits βρίσκονται στην <strong>${octetNames[changedOctetIndex]}</strong>, μόνο αυτός ο αριθμός θα αλλάζει από υποδίκτυο σε υποδίκτυο. Μπορούμε να τον βρούμε με δύο τρόπους:
+        </p>
 
-        // ============================================================
-        // ΑΡΧΙΚΟΠΟΙΗΣΗ ΦΟΡΜΑΣ
-        // ============================================================
-        const ipInput = document.getElementById('ipAddress');
-        const cidrSelect = document.getElementById('initialCidr');
-        const targetInput = document.getElementById('targetNumber');
-        const targetLabel = document.getElementById('targetNumberLabel');
-        const ipLiveHint = document.getElementById('ipLiveHint');
-        const errorBox = document.getElementById('errorBox');
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-slate-50 border border-slate-300 rounded-xl p-5 space-y-2.5">
+            <div class="inline-block px-3 py-1 rounded-md bg-indigo-100 text-indigo-800 text-xs font-extrabold">
+              ΤΡΟΠΟΣ Α: Με το «Βήμα» (Δεκαδική Μέθοδος)
+            </div>
+            <p class="text-sm md:text-base">
+              Αφαιρούμε τον αριθμό της νέας μάσκας στην ${octetNames[changedOctetIndex]} από το <strong>256</strong>:
+            </p>
+            <div class="mono text-base md:text-lg font-bold text-indigo-900 bg-white border border-slate-200 rounded-lg p-3">
+              Βήμα = 256 − ${changedOctetVal} = ${stepSize}
+            </div>
+            <p class="text-sm md:text-base">
+              Ξεκινάμε από το <strong>0</strong> στην ${octetNames[changedOctetIndex]} και προσθέτουμε κάθε φορά το <strong>${stepSize}</strong>:
+            </p>
+            <div class="mono font-bold text-slate-900 text-base">
+              ${decimalSeq.join(' → ')}
+            </div>
+          </div>
 
-        // Γέμισμα dropdown CIDR από /8 έως /30
-        for (let c = 8; c <= 30; c++) {
-            const opt = document.createElement('option');
-            opt.value = c;
-            opt.textContent = `/${c}  (${intToIp(cidrToMaskInt(c))})`;
-            if (c === 24) opt.selected = true;
-            cidrSelect.appendChild(opt);
-        }
+          <div class="bg-slate-50 border border-slate-300 rounded-xl p-5 space-y-2.5">
+            <div class="inline-block px-3 py-1 rounded-md bg-amber-100 text-amber-900 text-xs font-extrabold">
+              ΤΡΟΠΟΣ Β: Με 0 και 1 (Δυαδική Μέθοδος)
+            </div>
+            <p class="text-sm md:text-base">
+              Βάζουμε στα <strong>${borrowedBits} δανεισμένα bits</strong> όλους τους πιθανούς συνδυασμούς του 0 και 1 (κρατώντας τα υπόλοιπα bits του υπολογιστή 0):
+            </p>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 space-y-1.5">
+              ${binaryCombosHtml}
+            </div>
+          </div>
+        </div>
+      `;
 
-        function updateLiveHint() {
-            const val = ipInput.value.trim();
-            const cidr = parseInt(cidrSelect.value, 10);
-            if (!isValidIPv4(val)) {
-                ipLiveHint.textContent = 'Πληκτρολογήστε 4 αριθμούς από 0 έως 255 χωρισμένους με τελεία.';
-                ipLiveHint.style.color = '#b91c1c';
-                return;
-            }
-            const ipInt = ipToInt(val);
-            const firstOctet = (ipInt >>> 24) & 255;
-            const netInt = (ipInt & cidrToMaskInt(cidr)) >>> 0;
-            ipLiveHint.textContent = `${getIpClassName(firstOctet)} • Βασικό Δίκτυο: ${intToIp(netInt)}`;
-            ipLiveHint.style.color = '#475569';
-        }
+      // ΒΗΜΑ 5: Πίνακας
+      const tbody = document.getElementById('subnetsTableBody');
+      const tableSubtitle = document.getElementById('tableSubtitle');
+      const tableLimitNote = document.getElementById('tableLimitNote');
 
-        ipInput.addEventListener('input', updateLiveHint);
-        cidrSelect.addEventListener('change', updateLiveHint);
+      tbody.innerHTML = '';
+      tableLimitNote.classList.add('hidden');
 
-        // Εναλλαγή Radio Buttons
-        document.querySelectorAll('input[name="calcMode"]').forEach(radio => {
-            radio.addEventListener('change', (e) => {
-                const isSubnets = e.target.value === 'subnets';
-                document.getElementById('optSubnets').classList.toggle('active', isSubnets);
-                document.getElementById('optHosts').classList.toggle('active', !isSubnets);
-                targetLabel.textContent = isSubnets
-                    ? '4. Πόσα υποδίκτυα ζητάει;'
-                    : '4. Πόσους υπολογιστές ανά υποδίκτυο ζητάει;';
-            });
-        });
+      const blockSize = Math.pow(2, remainingHostBits);
+      const maxDisplay = 64;
+      const rowsToRender = Math.min(totalSubnets, maxDisplay);
 
-        // Φόρτωση έτοιμης άσκησης
-        function loadExercise(ip, cidr, mode, count) {
-            ipInput.value = ip;
-            cidrSelect.value = cidr;
-            const radio = document.querySelector(`input[name="calcMode"][value="${mode}"]`);
-            radio.checked = true;
-            radio.dispatchEvent(new Event('change'));
-            targetInput.value = count;
-            updateLiveHint();
-            solveExercise();
-        }
+      tableSubtitle.textContent = `Σύνολο: ${totalSubnets.toLocaleString('el-GR')} υποδίκτυα × ${usableHosts.toLocaleString('el-GR')} υπολογιστές`;
 
-        function showError(msg) {
-            errorBox.textContent = '⚠️ ' + msg;
-            errorBox.style.display = 'block';
-        }
+      for (let i = 0; i < rowsToRender; i++) {
+        const subNet = (networkInt + i * blockSize) >>> 0;
+        const subBcast = (subNet + blockSize - 1) >>> 0;
+        const firstHost = (subNet + 1) >>> 0;
+        const lastHost = (subBcast - 1) >>> 0;
 
-        function hideError() {
-            errorBox.style.display = 'none';
-        }
+        const tr = document.createElement('tr');
+        tr.className = i % 2 === 0 ? 'bg-white hover:bg-blue-50/50' : 'bg-slate-50/70 hover:bg-blue-50/50';
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-bold text-slate-500">${i + 1}</td>
+          <td class="py-3 px-4 font-bold text-blue-700">${intToIp(subNet)}/${newCidr}</td>
+          <td class="py-3 px-4 text-slate-800">${intToIp(firstHost)}</td>
+          <td class="py-3 px-4 text-slate-800">${intToIp(lastHost)}</td>
+          <td class="py-3 px-4 font-semibold text-amber-800">${intToIp(subBcast)}</td>
+        `;
+        tbody.appendChild(tr);
+      }
 
-        // ============================================================
-        // ΟΠΤΙΚΟΠΟΙΗΣΗ 32 BITS ΜΕ ΧΡΩΜΑΤΑ
-        // ============================================================
-        function build32BitsVisual(bin32, initialCidr, newCidr, showLegend = true) {
-            let html = '<div class="bits-row">';
-            for (let oct = 0; oct < 4; oct++) {
-                html += '<div class="octet-group">';
-                for (let b = 0; b < 8; b++) {
-                    const idx = oct * 8 + b;
-                    const bitVal = bin32[idx];
-                    let cls = 'bit-host';
-                    if (idx < initialCidr) cls = 'bit-net';
-                    else if (idx < newCidr) cls = 'bit-sub';
-                    html += `<span class="bit ${cls}">${bitVal}</span>`;
-                }
-                html += '</div>';
-                if (oct < 3) html += '<span class="octet-dot">.</span>';
-            }
-            html += '</div>';
+      if (totalSubnets > maxDisplay) {
+        tableLimitNote.innerHTML = `ℹ️ Εμφανίζονται τα πρώτα <strong>${maxDisplay}</strong> από τα <strong>${totalSubnets.toLocaleString('el-GR')}</strong> υποδίκτυα για να παραμένει η σελίδα ελαφριά και ευανάγνωστη στην οθόνη.`;
+        tableLimitNote.classList.remove('hidden');
+      }
+    }
 
-            if (showLegend) {
-                html += `
-                    <div class="legend">
-                        <span class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span> Αρχικά bits Δικτύου (${initialCidr})</span>
-                        ${newCidr > initialCidr ? `<span class="legend-item"><span class="legend-dot" style="background:#d97706;"></span> Δανεισμένα bits Υποδικτύων (${newCidr - initialCidr})</span>` : ''}
-                        <span class="legend-item"><span class="legend-dot" style="background:#059669;"></span> Ελεύθερα bits Υπολογιστών (${32 - newCidr})</span>
-                    </div>
-                `;
-            }
-            return html;
-        }
-
-        // ============================================================
-        // ΚΥΡΙΑ ΕΠΙΛΥΣΗ ΤΗΣ ΑΣΚΗΣΗΣ (5 ΕΚΠΑΙΔΕΥΤΙΚΑ ΒΗΜΑΤΑ)
-        // ============================================================
-        let showAllRows = false;
-
-        function solveExercise(keepShowAll = false) {
-            hideError();
-            if (!keepShowAll) showAllRows = false;
-
-            const rawIp = ipInput.value.trim();
-            if (!isValidIPv4(rawIp)) {
-                showError('Η διεύθυνση IP που έδωσες δεν είναι σωστή. Πρέπει να έχει 4 αριθμούς (0–255) χωρισμένους με τελείες, π.χ. 192.168.1.0.');
-                return;
-            }
-
-            const initialCidr = parseInt(cidrSelect.value, 10);
-            const initialMaskInt = cidrToMaskInt(initialCidr);
-            const inputIpInt = ipToInt(rawIp);
-            const baseNetworkInt = (inputIpInt & initialMaskInt) >>> 0;
-            const wasHostIp = inputIpInt !== baseNetworkInt;
-
-            const mode = document.querySelector('input[name="calcMode"]:checked').value;
-            const requested = parseInt(targetInput.value, 10);
-
-            if (isNaN(requested) || requested < 1) {
-                showError('Γράψε έναν θετικό αριθμό (τουλάχιστον 1) στο πεδίο 4.');
-                return;
-            }
-
-            const initialHostBits = 32 - initialCidr;
-            let borrowedBits = 0;
-            let remainingHostBits = 0;
-
-            if (mode === 'subnets') {
-                borrowedBits = Math.ceil(Math.log2(requested));
-                if (borrowedBits === -0) borrowedBits = 0;
-
-                if (initialCidr + borrowedBits > 30) {
-                    const maxSub = Math.pow(2, 30 - initialCidr);
-                    showError(`Με αρχική μάσκα /${initialCidr} δεν χωράνε ${requested} υποδίκτυα (το μέγιστο είναι ${maxSub} υποδίκτυα με μάσκα /30).`);
-                    return;
-                }
-                remainingHostBits = initialHostBits - borrowedBits;
-            } else {
-                remainingHostBits = 2;
-                while ((Math.pow(2, remainingHostBits) - 2) < requested) {
-                    remainingHostBits++;
-                }
-                if (remainingHostBits > initialHostBits) {
-                    const maxH = Math.pow(2, initialHostBits) - 2;
-                    showError(`Το αρχικό δίκτυο /${initialCidr} χωράει συνολικά μέχρι ${maxH} υπολογιστές. Δεν μπορεί να φτιάξει υποδίκτυο με ${requested} υπολογιστές.`);
-                    return;
-                }
-                borrowedBits = initialHostBits - remainingHostBits;
-            }
-
-            const newCidr = initialCidr + borrowedBits;
-            const newMaskInt = cidrToMaskInt(newCidr);
-            const totalSubnets = Math.pow(2, borrowedBits);
-            const totalIpsPerSubnet = Math.pow(2, remainingHostBits);
-            const usableHosts = totalIpsPerSubnet - 2;
-
-            const baseNetStr = intToIp(baseNetworkInt);
-            const initMaskStr = intToIp(initialMaskInt);
-            const newMaskStr = intToIp(newMaskInt);
-
-            // Οκτάδα στην οποία γίνεται η αλλαγή (0, 1, 2 ή 3)
-            const criticalOctetIdx = Math.floor((newCidr - 1) / 8);
-            const octetNames = ['1η οκτάδα', '2η οκτάδα', '3η οκτάδα', '4η οκτάδα'];
-            const newMaskOctets = [
-                (newMaskInt >>> 24) & 255,
-                (newMaskInt >>> 16) & 255,
-                (newMaskInt >>> 8) & 255,
-                newMaskInt & 255
-            ];
-            const criticalMaskVal = newMaskOctets[criticalOctetIdx];
-            const stepSize = 256 - criticalMaskVal;
-
-            // --------------------------------------------------------
-            // ΚΑΤΑΣΚΕΥΗ ΒΗΜΑΤΟΣ 1: Τι έχουμε στην αρχή
-            // --------------------------------------------------------
-            const hostWarningHtml = wasHostIp ? `
-                <div class="formula-box amber">
-                    <strong>Προσοχή!</strong> Η διεύθυνση <span class="math">${rawIp}</span> που έγραψες ανήκει σε συγκεκριμένο υπολογιστή μέσα στο δίκτυο. 
-                    Για να ξεκινήσουμε σωστά την άσκηση, κρατάμε την <strong>αρχική διεύθυνση δικτύου</strong> που είναι η <span class="math">${baseNetStr}/${initialCidr}</span>.
-                </div>
-            ` : '';
-
-            const step1Html = `
-                <section class="card">
-                    <div class="card-header">
-                        <span class="step-badge">ΒΗΜΑ 1</span>
-                        <h3 class="card-title">Τι έχουμε στην αρχή; (Αναγνώριση Δικτύου)</h3>
-                    </div>
-                    ${hostWarningHtml}
-                    <p class="explain-text">
-                        Ξεκινάμε με το δίκτυο <span class="math">${baseNetStr}/${initialCidr}</span> (αρχική μάσκα <span class="math">${initMaskStr}</span>).<br>
-                        Κάθε διεύθυνση IPv4 αποτελείται συνολικά από <strong>32 δυαδικά ψηφία (bits)</strong>, χωρισμένα σε 4 ομάδες των 8 bits (οκτάδες).
-                    </p>
-                    <div class="formula-box">
-                        • Το <span class="math">/${initialCidr}</span> μάς λέει ότι τα πρώτα <strong>${initialCidr} bits</strong> είναι <strong>κλειδωμένα για το Δίκτυο</strong> (είναι <span class="math">1</span> στη μάσκα).<br>
-                        • Τα υπόλοιπα <span class="math">32 - ${initialCidr} = ${initialHostBits} bits</span> είναι <strong>ελεύθερα για τους Υπολογιστές</strong> (είναι <span class="math">0</span> στη μάσκα).
-                    </div>
-                    <div class="bits-wrapper">
-                        <div class="bits-title">
-                            <span>Αρχική Μάσκα (${initMaskStr}) σε δυαδική μορφή:</span>
-                            <span class="math">/${initialCidr}</span>
-                        </div>
-                        ${build32BitsVisual(intToBin32(initialMaskInt), initialCidr, initialCidr, true)}
-                    </div>
-                </section>
-            `;
-
-            // --------------------------------------------------------
-            // ΚΑΤΑΣΚΕΥΗ ΒΗΜΑΤΟΣ 2: Πόσα bits δανειζόμαστε
-            // --------------------------------------------------------
-            let step2FormulaHtml = '';
-            if (mode === 'subnets') {
-                // Δείχνουμε τις δοκιμές δυνάμεων του 2 για να καταλάβει ο μαθητής πώς βρίσκεται το n
-                let trials = [];
-                for (let t = 1; t <= Math.max(borrowedBits, 1); t++) {
-                    const pVal = Math.pow(2, t);
-                    const ok = pVal >= requested;
-                    trials.push(`<span class="math">2<sup>${t}</sup> = ${pVal}</span> ${ok ? '✅ (μας φτάνει!)' : '❌ (λίγα)'}`);
-                }
-                step2FormulaHtml = `
-                    <p class="explain-text">
-                        Η άσκηση ζητάει τουλάχιστον <strong>${requested} υποδίκτυα</strong>. Για να φτιάξουμε υποδίκτυα, πρέπει να «δανειστούμε» <span class="math">n</span> bits από το πράσινο κομμάτι των υπολογιστών, χρησιμοποιώντας τον τύπο:
-                    </p>
-                    <div class="formula-box amber">
-                        <strong>Τύπος Υποδικτύων:</strong> &nbsp; <span class="math">2<sup>n</sup> ≥ Ζητούμενα Υποδίκτυα</span> &nbsp;⇒&nbsp; <span class="math">2<sup>n</sup> ≥ ${requested}</span><br><br>
-                        Δοκιμάζουμε δυνάμεις του 2 μέχρι να καλύψουμε το ${requested}:<br>
-                        ${trials.join(' &nbsp;|&nbsp; ')}
-                    </div>
-                    <p class="explain-text">
-                        Άρα δανειζόμαστε <span class="math">n = ${borrowedBits} bit${borrowedBits === 1 ? '' : 's'}</span> για τα υποδίκτυα, και μας μένουν <span class="math">h = ${initialHostBits} - ${borrowedBits} = ${remainingHostBits} bits</span> για τους υπολογιστές!
-                    </p>
-                `;
-            } else {
-                let trials = [];
-                for (let t = 2; t <= remainingHostBits; t++) {
-                    const hVal = Math.pow(2, t) - 2;
-                    const ok = hVal >= requested;
-                    trials.push(`<span class="math">2<sup>${t}</sup> - 2 = ${hVal}</span> ${ok ? '✅ (χωράνε!)' : '❌ (δεν χωράνε)'}`);
-                }
-                step2FormulaHtml = `
-                    <p class="explain-text">
-                        Η άσκηση ζητάει κάθε υποδίκτυο να χωράει τουλάχιστον <strong>${requested} υπολογιστές</strong>. Πρέπει να κρατήσουμε <span class="math">h</span> bits στο πράσινο κομμάτι των υπολογιστών, χρησιμοποιώντας τον τύπο:
-                    </p>
-                    <div class="formula-box amber">
-                        <strong>Τύπος Υπολογιστών:</strong> &nbsp; <span class="math">2<sup>h</sup> - 2 ≥ Ζητούμενοι Υπολογιστές</span> &nbsp;⇒&nbsp; <span class="math">2<sup>h</sup> - 2 ≥ ${requested}</span><br>
-                        <small style="color:#78350f;">*Γιατί βάζουμε <strong>- 2</strong>; Επειδή σε κάθε υποδίκτυο η <strong>1η</strong> διεύθυνση είναι το όνομα του υποδικτύου (Network ID) και η <strong>τελευταία</strong> είναι η εκπομπή (Broadcast), άρα δεν δίνονται σε υπολογιστές!</small><br><br>
-                        Δοκιμάζουμε δυνάμεις του 2:<br>
-                        ${trials.join(' &nbsp;|&nbsp; ')}
-                    </div>
-                    <p class="explain-text">
-                        Άρα κρατάμε <span class="math">h = ${remainingHostBits} bits</span> για τους υπολογιστές, και τα υπόλοιπα <span class="math">n = ${initialHostBits} - ${remainingHostBits} = ${borrowedBits} bit${borrowedBits === 1 ? '' : 's'}</span> τα δανειζόμαστε για τα υποδίκτυα!
-                    </p>
-                `;
-            }
-
-            const step2Html = `
-                <section class="card">
-                    <div class="card-header">
-                        <span class="step-badge amber">ΒΗΜΑ 2</span>
-                        <h3 class="card-title">Πόσα bits «δανειζόμαστε»; (Υπολογισμός n και h)</h3>
-                    </div>
-                    ${step2FormulaHtml}
-                    <div class="formula-box emerald">
-                        <strong>Τι πετύχαμε τελικά:</strong><br>
-                        • Θα δημιουργηθούν <span class="math">2<sup>${borrowedBits}</sup> = ${totalSubnets}</span> υποδίκτυα.<br>
-                        • Κάθε υποδίκτυο θα χωράει <span class="math">2<sup>${remainingHostBits}</sup> - 2 = ${usableHosts}</span> ωφέλιμους υπολογιστές.
-                    </div>
-                </section>
-            `;
-
-            // --------------------------------------------------------
-            // ΚΑΤΑΣΚΕΥΗ ΒΗΜΑΤΟΣ 3: Νέα Μάσκα & Μετατροπή σε Δεκαδικό
-            // --------------------------------------------------------
-            const newMaskBin = intToBin32(newMaskInt);
-            const critOctetBin = newMaskBin.slice(criticalOctetIdx * 8, (criticalOctetIdx + 1) * 8);
-            const weights = [128, 64, 32, 16, 8, 4, 2, 1];
-            let activeWeights = [];
-            let weightsCellsHeader = '';
-            let weightsCellsBits = '';
-
-            for (let i = 0; i < 8; i++) {
-                const isOne = critOctetBin[i] === '1';
-                if (isOne) activeWeights.push(weights[i]);
-                weightsCellsHeader += `<th>${weights[i]}</th>`;
-                weightsCellsBits += `<td class="${isOne ? 'on' : ''}">${critOctetBin[i]}</td>`;
-            }
-
-            const sumExplanation = activeWeights.length > 0
-                ? `${activeWeights.join(' + ')} = <strong>${criticalMaskVal}</strong>`
-                : `<strong>0</strong>`;
-
-            const step3Html = `
-                <section class="card">
-                    <div class="card-header">
-                        <span class="step-badge">ΒΗΜΑ 3</span>
-                        <h3 class="card-title">Ποια είναι η Νέα Μάσκα Υποδικτύου;</h3>
-                    </div>
-                    <p class="explain-text">
-                        Προσθέτουμε τα <strong>${borrowedBits} δανεισμένα bits</strong> (πορτοκαλί) στο αρχικό πρόθεμα: <span class="math">/${initialCidr} + ${borrowedBits} = /${newCidr}</span>. 
-                        Αυτά τα ${borrowedBits} bits γίνονται <span class="math">1</span> στη νέα μάσκα:
-                    </p>
-                    <div class="bits-wrapper">
-                        <div class="bits-title">
-                            <span>Νέα Μάσκα (${newMaskStr}) σε δυαδική μορφή:</span>
-                            <span class="math">/${newCidr}</span>
-                        </div>
-                        ${build32BitsVisual(newMaskBin, initialCidr, newCidr, true)}
-                    </div>
-                    <p class="explain-text">
-                        <strong>Πώς μετατρέπουμε την ${octetNames[criticalOctetIdx]} (<span class="math">${critOctetBin}</span>) σε δεκαδικό αριθμό;</strong><br>
-                        Προσθέτουμε τις αξίες των θέσεων που έχουν <span class="math">1</span>:
-                    </p>
-                    <table class="weights-table">
-                        <thead><tr>${weightsCellsHeader}</tr></thead>
-                        <tbody><tr>${weightsCellsBits}</tr></tbody>
-                    </table>
-                    <div class="formula-box">
-                        Άρα στην <strong>${octetNames[criticalOctetIdx]}</strong> έχουμε: ${sumExplanation}.<br>
-                        Επομένως, η <strong>Νέα Μάσκα Υποδικτύου</strong> είναι: <span class="math" style="font-size:1.1rem; color:#1d4ed8;">${newMaskStr}</span> (ή <span class="math">/${newCidr}</span>).
-                    </div>
-                </section>
-            `;
-
-            // --------------------------------------------------------
-            // ΚΑΤΑΣΚΕΥΗ ΒΗΜΑΤΟΣ 4: Οι 2 Μέθοδοι εύρεσης υποδικτύων
-            // --------------------------------------------------------
-            // Υπολογίζουμε έως 8 δυαδικούς συνδυασμούς για επίδειξη στη Μέθοδο Β
-            const demoCount = Math.min(totalSubnets, 8);
-            let combosHtml = '';
-            const subnetSize = Math.pow(2, remainingHostBits);
-
-            for (let i = 0; i < demoCount; i++) {
-                const subNetInt = (baseNetworkInt + i * subnetSize) >>> 0;
-                const subNetIp = intToIp(subNetInt);
-                const subBin = intToBin32(subNetInt);
-                const borrowedCombo = borrowedBits > 0
-                    ? subBin.slice(initialCidr, newCidr)
-                    : '—';
-                combosHtml += `<li>${i + 1}ο υποδίκτυο: bits <strong style="color:#d97706;">${borrowedCombo}</strong> → <strong>${subNetIp}</strong></li>`;
-            }
-            if (totalSubnets > 8) {
-                combosHtml += `<li style="color:#64748b;">... και συνεχίζει με τον ίδιο τρόπο μέχρι το ${totalSubnets}ο!</li>`;
-            }
-
-            const step4Html = `
-                <section class="card">
-                    <div class="card-header">
-                        <span class="step-badge amber">ΒΗΜΑ 4</span>
-                        <h3 class="card-title">Πώς βρίσκουμε τα Υποδίκτυα; (Δύο Μέθοδοι)</h3>
-                    </div>
-                    <p class="explain-text">
-                        Για να γράψουμε τις διευθύνσεις των υποδικτύων στον πίνακα, μπορούμε να χρησιμοποιήσουμε όποιον από τους δύο τρόπους μας βολεύει περισσότερο:
-                    </p>
-                    <div class="methods-grid">
-                        <div class="method-card">
-                            <h4>⚡ Μέθοδος Α: Με το «Βήμα» (Δεκαδική)</h4>
-                            <p style="font-size:0.9rem; color:#334155;">
-                                Κοιτάμε την <strong>${octetNames[criticalOctetIdx]}</strong> της νέας μάσκας, όπου βρήκαμε τον αριθμό <span class="math">${criticalMaskVal}</span>, και τον αφαιρούμε από το <span class="math">256</span>:
-                            </p>
-                            <div class="formula-box" style="margin:0.65rem 0;">
-                                <span class="math">Βήμα = 256 - ${criticalMaskVal} = ${stepSize}</span>
-                            </div>
-                            <p style="font-size:0.88rem; color:#475569;">
-                                Ξεκινάμε από το <span class="math">0</span> στην ${octetNames[criticalOctetIdx]} και προσθέτουμε κάθε φορά <strong>+${stepSize}</strong> (0, ${stepSize}${totalSubnets > 2 ? ', ' + (stepSize * 2) : ''}...) μέχρι να φτάσουμε το <span class="math">${criticalMaskVal}</span>!
-                            </p>
-                        </div>
-
-                        <div class="method-card">
-                            <h4>🔢 Μέθοδος Β: Με τα 0 και 1 (Δυαδική)</h4>
-                            <p style="font-size:0.9rem; color:#334155;">
-                                Βάζουμε στα <strong>${borrowedBits} δανεισμένα bits</strong> όλους τους δυνατούς συνδυασμούς του <span class="math">0</span> και του <span class="math">1</span> με τη σειρά:
-                            </p>
-                            <ul class="binary-combos">
-                                ${combosHtml}
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-            `;
-
-            // --------------------------------------------------------
-            // ΚΑΤΑΣΚΕΥΗ ΒΗΜΑΤΟΣ 5: Αναλυτικός Πίνακας Υποδικτύων
-            // --------------------------------------------------------
-            const renderLimit = showAllRows ? totalSubnets : Math.min(totalSubnets, 32);
-            let tableRowsHtml = '';
-
-            for (let i = 0; i < renderLimit; i++) {
-                const netInt = (baseNetworkInt + i * subnetSize) >>> 0;
-                const firstInt = (netInt + 1) >>> 0;
-                const bcastInt = (netInt + subnetSize - 1) >>> 0;
-                const lastInt = (bcastInt - 1) >>> 0;
-
-                const netBin = intToBin32(netInt);
-                const borrowedTag = borrowedBits > 0
-                    ? `bits: ${netBin.slice(initialCidr, newCidr)}`
-                    : 'Χωρίς διαίρεση';
-
-                tableRowsHtml += `
-                    <tr>
-                        <td><strong>${i + 1}ο</strong></td>
-                        <td>
-                            <span class="ip-net">${intToIp(netInt)}/${newCidr}</span>
-                            <span class="sub-hint">${borrowedTag}</span>
-                        </td>
-                        <td>${intToIp(firstInt)}</td>
-                        <td>${intToIp(lastInt)}</td>
-                        <td><span class="ip-bcast">${intToIp(bcastInt)}</span></td>
-                    </tr>
-                `;
-            }
-
-            const showMoreBtnHtml = (!showAllRows && totalSubnets > 32) ? `
-                <div class="show-all-wrap no-print">
-                    <p class="helper-text" style="margin-bottom:0.5rem;">Εμφανίζονται τα πρώτα 32 από τα ${totalSubnets} υποδίκτυα για ευκολία ανάγνωσης.</p>
-                    <button type="button" class="btn-secondary" onclick="solveExercise(true)">Εμφάνιση και των ${totalSubnets} υποδικτύων</button>
-                </div>
-            ` : '';
-
-            const step5Html = `
-                <section class="card">
-                    <div class="card-header">
-                        <span class="step-badge emerald">ΒΗΜΑ 5</span>
-                        <h3 class="card-title">Τελικός Πίνακας Υποδικτύων (${totalSubnets} συνολικά)</h3>
-                    </div>
-                    <p class="explain-text">
-                        <strong>Κανόνας συμπλήρωσης πίνακα:</strong><br>
-                        • Η <strong>Broadcast</strong> κάθε υποδικτύου είναι <strong>1 λιγότερο</strong> από την αρχή του επόμενου υποδικτύου.<br>
-                        • Ο <strong>1ος Υπολογιστής</strong> είναι <strong>+1</strong> από το Network ID, και ο <strong>Τελευταίος Υπολογιστής</strong> είναι <strong>-1</strong> από την Broadcast.
-                    </p>
-                    <div class="table-responsive">
-                        <table class="results-table">
-                            <thead>
-                                <tr>
-                                    <th>Α/Α</th>
-                                    <th>Διεύθυνση Υποδικτύου<span>(Network ID — 1η διεύθυνση)</span></th>
-                                    <th>1ος Υπολογιστής<span>(First Usable Host: +1)</span></th>
-                                    <th>Τελευταίος Υπολογιστής<span>(Last Usable Host: -1)</span></th>
-                                    <th>Διεύθυνση Εκπομπής<span>(Broadcast — τελευταία)</span></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${tableRowsHtml}
-                            </tbody>
-                        </table>
-                    </div>
-                    ${showMoreBtnHtml}
-                </section>
-            `;
-
-            document.getElementById('solutionArea').innerHTML =
-                `<div class="steps-row-2col">${step1Html}${step2Html}</div>` +
-                step3Html +
-                step4Html +
-                step5Html;
-        }
-
-        // Σύνδεση φόρμας και αρχική εκτέλεση με την Άσκηση 1
-        document.getElementById('exerciseForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            solveExercise(false);
-        });
-
-        window.addEventListener('DOMContentLoaded', () => {
-            updateLiveHint();
-            solveExercise(false);
-        });
-    </script>
+    populateCidrSelect();
+    calculate();
+  </script>
 </body>
 </html>
