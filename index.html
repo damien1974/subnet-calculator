@@ -364,7 +364,7 @@
           <div>
             <label class="block text-sm font-bold text-slate-700 mb-1.5">1. Σε ποια Κλάση ανήκει η IP;</label>
             <select id="q_class" class="quiz-input w-full bg-white">
-              <option value="">-- Διάλεξε Κλάση --</option>
+              <option value=""></option>
               <option value="Class A">Class A (/8)</option>
               <option value="Class B">Class B (/16)</option>
               <option value="Class C">Class C (/24)</option>
@@ -372,11 +372,11 @@
           </div>
           <div>
             <label class="block text-sm font-bold text-slate-700 mb-1.5">2. Πόσα bits έχει το Δίκτυο στην αρχή;</label>
-            <input id="q_initNetBits" type="number" placeholder="π.χ. 24" class="quiz-input w-full" />
+            <input id="q_initNetBits" type="number" class="quiz-input w-full" />
           </div>
           <div>
             <label class="block text-sm font-bold text-slate-700 mb-1.5">3. Πόσα bits είναι ελεύθερα για Υπολογιστές;</label>
-            <input id="q_initHostBits" type="number" placeholder="π.χ. 8" class="quiz-input w-full" />
+            <input id="q_initHostBits" type="number" class="quiz-input w-full" />
           </div>
         </div>
       </section>
@@ -390,19 +390,19 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-base">
           <div>
             <label class="block text-sm font-bold text-slate-700 mb-1.5">1. Δανεισμένα bits (n):</label>
-            <input id="q_borrowed" type="number" placeholder="n = ?" class="quiz-input w-full" />
+            <input id="q_borrowed" type="number" class="quiz-input w-full" />
           </div>
           <div>
             <label class="block text-sm font-bold text-slate-700 mb-1.5">2. Εναπομείναντα bits hosts (h):</label>
-            <input id="q_remHosts" type="number" placeholder="h = ?" class="quiz-input w-full" />
+            <input id="q_remHosts" type="number" class="quiz-input w-full" />
           </div>
           <div>
             <label class="block text-sm font-bold text-slate-700 mb-1.5">3. Συνολικά Υποδίκτυα (2<sup>n</sup>):</label>
-            <input id="q_totalSubnets" type="number" placeholder="π.χ. 4" class="quiz-input w-full" />
+            <input id="q_totalSubnets" type="number" class="quiz-input w-full" />
           </div>
           <div>
             <label class="block text-sm font-bold text-slate-700 mb-1.5">4. Ωφέλιμοι Hosts ανά υποδίκτυο (2<sup>h</sup>−2):</label>
-            <input id="q_usableHosts" type="number" placeholder="π.χ. 62" class="quiz-input w-full" />
+            <input id="q_usableHosts" type="number" class="quiz-input w-full" />
           </div>
         </div>
       </section>
@@ -418,12 +418,12 @@
             <label class="block text-sm font-bold text-slate-700 mb-1.5">1. Ποιο είναι το νέο CIDR (χωρίς την κάθετο);</label>
             <div class="flex items-center gap-2">
               <span class="mono text-xl font-extrabold text-slate-500">/</span>
-              <input id="q_newCidr" type="number" placeholder="π.χ. 26" class="quiz-input w-full" />
+              <input id="q_newCidr" type="number" class="quiz-input w-full" />
             </div>
           </div>
           <div>
             <label class="block text-sm font-bold text-slate-700 mb-1.5">2. Γράψε ολόκληρη τη Νέα Μάσκα (δεκαδικά):</label>
-            <input id="q_newMask" type="text" placeholder="π.χ. 255.255.255.192" class="quiz-input w-full" />
+            <input id="q_newMask" type="text" class="quiz-input w-full" />
           </div>
         </div>
       </section>
@@ -436,9 +436,9 @@
         </div>
         <div class="max-w-md">
           <label id="q_stepLabel" class="block text-sm font-bold text-slate-700 mb-1.5">
-            Ποιο είναι το «Βήμα» (256 − τιμή οκτάδας που αλλάζει);
+            Ποιο είναι το «Βήμα»;
           </label>
-          <input id="q_stepSize" type="number" placeholder="π.χ. 64" class="quiz-input w-full" />
+          <input id="q_stepSize" type="number" class="quiz-input w-full" />
         </div>
       </section>
 
@@ -457,14 +457,14 @@
             <thead>
               <tr class="bg-slate-100 border-b border-slate-300 text-xs md:text-sm font-bold text-slate-700 uppercase">
                 <th class="py-3.5 px-3">#</th>
-                <th class="py-3.5 px-3">Διεύθυνση Υποδικτύου (χωρίς /xx)</th>
+                <th class="py-3.5 px-3">Διεύθυνση Υποδικτύου (Network ID)</th>
                 <th class="py-3.5 px-3">1ος Υπολογιστής (First Host)</th>
                 <th class="py-3.5 px-3">Τελευταίος Υπολογιστής (Last Host)</th>
                 <th class="py-3.5 px-3">Εκπομπή (Broadcast)</th>
               </tr>
             </thead>
             <tbody id="practiceTableBody" class="mono text-sm divide-y divide-slate-200">
-              <!-- Γεμίζει δυναμικά -->
+              <!-- Γεμίζει δυναμικά με όλα τα υποδίκτυα -->
             </tbody>
           </table>
         </div>
@@ -975,7 +975,7 @@
         ipStr = `${randInt(10, 120)}.0.0.0`;
       }
 
-      // Επιλέγουμε 2 ή 3 δανεισμένα bits (ώστε να βγαίνουν 4 ή 8 υποδίκτυα — ιδανικό για συμπλήρωση πίνακα!)
+      // 2 ή 3 δανεισμένα bits (4 ή 8 υποδίκτυα συνολικά)
       const borrowedBits = randInt(2, 3);
       const totalSubnets = Math.pow(2, borrowedBits);
       const availableHostBits = 32 - initCidr;
@@ -995,7 +995,7 @@
       ];
       const stepSize = 256 - newMaskOctets[changedOctetIndex];
 
-      // Τυχαία διατύπωση εκφώνησης (είτε ζητάει υποδίκτυα είτε hosts)
+      // Τυχαία διατύπωση εκφώνησης
       const askBySubnets = Math.random() < 0.6;
       let promptHtml = '';
       if (askBySubnets) {
@@ -1006,7 +1006,6 @@
           Συμπλήρωσε τα παρακάτω βήματα και τον πίνακα υποδικτύων.
         `;
       } else {
-        // Ζητάμε hosts που να οδηγούν ακριβώς στο ίδιο remainingHostBits
         const prevCapacity = Math.pow(2, remainingHostBits - 1) - 2;
         const requestedHosts = prevCapacity + randInt(2, Math.min(20, usableHosts - prevCapacity));
         promptHtml = `
@@ -1017,20 +1016,16 @@
       }
 
       document.getElementById('practicePromptBox').innerHTML = promptHtml;
-      document.getElementById('q_stepLabel').textContent = `Ποιο είναι το «Βήμα» στην ${octetNames[changedOctetIndex]} (256 − ${newMaskOctets[changedOctetIndex]});`;
+      document.getElementById('q_stepLabel').textContent = `Ποιο είναι το «Βήμα» στην ${octetNames[changedOctetIndex]};`;
 
-      // Υπολογισμός σωστών γραμμών πίνακα (δείχνουμε τα πρώτα 4 υποδίκτυα για καθαρότητα)
-      const rowsToFill = Math.min(totalSubnets, 4);
-      document.getElementById('practiceTableHint').textContent =
-        totalSubnets > 4
-          ? `Συμπλήρωσε τα πρώτα 4 από τα ${totalSubnets} υποδίκτυα`
-          : `Συμπλήρωσε και τα ${totalSubnets} υποδίκτυα`;
+      // Υπολογισμός ΟΛΩΝ των υποδικτύων στον πίνακα
+      document.getElementById('practiceTableHint').textContent = `Συμπλήρωσε και τα ${totalSubnets} υποδίκτυα`;
 
       const networkInt = ipToInt(ipStr);
       const blockSize = Math.pow(2, remainingHostBits);
       const expectedRows = [];
 
-      for (let i = 0; i < rowsToFill; i++) {
+      for (let i = 0; i < totalSubnets; i++) {
         const subNet = (networkInt + i * blockSize) >>> 0;
         const subBcast = (subNet + blockSize - 1) >>> 0;
         const firstHost = (subNet + 1) >>> 0;
@@ -1071,25 +1066,24 @@
 
       document.getElementById('practiceScoreBox').classList.add('hidden');
 
-      // Δημιουργία κενών γραμμών πίνακα
+      // Δημιουργία εντελώς κενών γραμμών πίνακα για ΟΛΑ τα υποδίκτυα
       const tbody = document.getElementById('practiceTableBody');
       tbody.innerHTML = '';
-      for (let i = 0; i < rowsToFill; i++) {
+      for (let i = 0; i < totalSubnets; i++) {
         const tr = document.createElement('tr');
         tr.className = i % 2 === 0 ? 'bg-white' : 'bg-slate-50/70';
         tr.innerHTML = `
           <td class="py-3 px-3 font-bold text-slate-500">${i + 1}</td>
-          <td class="py-2.5 px-3"><input id="row_${i}_net" type="text" placeholder="x.x.x.x" class="quiz-input w-full text-sm" /></td>
-          <td class="py-2.5 px-3"><input id="row_${i}_first" type="text" placeholder="x.x.x.x" class="quiz-input w-full text-sm" /></td>
-          <td class="py-2.5 px-3"><input id="row_${i}_last" type="text" placeholder="x.x.x.x" class="quiz-input w-full text-sm" /></td>
-          <td class="py-2.5 px-3"><input id="row_${i}_bcast" type="text" placeholder="x.x.x.x" class="quiz-input w-full text-sm" /></td>
+          <td class="py-2.5 px-3"><input id="row_${i}_net" type="text" class="quiz-input w-full text-sm" /></td>
+          <td class="py-2.5 px-3"><input id="row_${i}_first" type="text" class="quiz-input w-full text-sm" /></td>
+          <td class="py-2.5 px-3"><input id="row_${i}_last" type="text" class="quiz-input w-full text-sm" /></td>
+          <td class="py-2.5 px-3"><input id="row_${i}_bcast" type="text" class="quiz-input w-full text-sm" /></td>
         `;
         tbody.appendChild(tr);
       }
     }
 
     function normalizeIpInput(val) {
-      // Αφαιρεί τυχόν /xx αν ο μαθητής έγραψε 192.168.1.0/26
       return val.trim().split('/')[0].trim();
     }
 
