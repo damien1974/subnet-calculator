@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Υποδικτύωση IPv4 — Λυμένη Άσκηση Βήμα-Βήμα (Γ' ΕΠΑΛ)</title>
+  <title>Υποδικτύωση IPv4 — Λυμένες & Άλυτες Ασκήσεις (Γ' ΕΠΑΛ)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,6 +55,29 @@
       border-radius: 6px;
       font-weight: 700;
     }
+    .quiz-input {
+      font-family: 'JetBrains Mono', monospace;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.45rem 0.75rem;
+      font-weight: 700;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+    .quiz-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .quiz-correct {
+      border-color: #16a34a !important;
+      background-color: #f0fdf4 !important;
+      color: #14532d !important;
+    }
+    .quiz-wrong {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+      color: #7f1d1d !important;
+    }
     @media print {
       body {
         background: #ffffff;
@@ -78,211 +101,426 @@
 <body class="min-h-screen py-6 md:py-10">
   <div class="page-container space-y-7">
 
-    <!-- Header -->
+    <!-- Header & Mode Switcher -->
     <header class="bg-white border border-slate-300 rounded-2xl p-6 md:p-8 shadow-sm">
-      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-5">
         <div>
           <span class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full mb-2">
             Γ' ΕΠΑΛ • Δίκτυα Υπολογιστών
           </span>
           <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Υποδικτύωση IPv4 — Λυμένη Άσκηση Βήμα-Βήμα
+            Υποδικτύωση IPv4 — Θεωρία, Παραδείγματα & Εξάσκηση
           </h1>
           <p class="text-slate-600 mt-1 text-sm md:text-base">
-            Γράψε τα δεδομένα της άσκησης και δες αναλυτικά τη λύση τόσο με <strong>0 και 1 (Δυαδική)</strong> όσο και με το <strong>Βήμα (Δεκαδική)</strong>.
+            Διάλεξε αν θέλεις να δεις <strong>λυμένη άσκηση βήμα-βήμα</strong> ή να λύσεις <strong>άγνωστη άσκηση με κενά</strong>.
           </p>
         </div>
 
-        <div class="no-print flex flex-wrap gap-2">
-          <button onclick="loadPreset('192.168.1.0', 24, 'subnets', 4)" class="px-3.5 py-2 text-xs md:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
-            Παράδειγμα 1: Class C (/24) σε 4 υποδίκτυα
+        <!-- Main Tabs -->
+        <div class="no-print flex flex-col sm:flex-row gap-3 bg-slate-100 p-1.5 rounded-2xl border border-slate-200 self-start xl:self-center">
+          <button
+            id="tabSolverBtn"
+            onclick="switchMainTab('solver')"
+            class="px-5 py-3 rounded-xl font-bold text-sm md:text-base bg-blue-600 text-white shadow-sm transition flex items-center justify-center gap-2"
+          >
+            📖 Λυμένα Παραδείγματα & Υπολογιστής
           </button>
-          <button onclick="loadPreset('192.168.10.0', 24, 'hosts', 25)" class="px-3.5 py-2 text-xs md:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
-            Παράδειγμα 2: Class C (/24) για 25 PC ανά υποδίκτυο
-          </button>
-          <button onclick="loadPreset('172.16.0.0', 16, 'subnets', 8)" class="px-3.5 py-2 text-xs md:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
-            Παράδειγμα 3: Class B (/16) σε 8 υποδίκτυα
-          </button>
-          <button onclick="loadPreset('10.0.0.0', 8, 'subnets', 4)" class="px-3.5 py-2 text-xs md:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
-            Παράδειγμα 4: Class A (/8) σε 4 υποδίκτυα
+          <button
+            id="tabPracticeBtn"
+            onclick="switchMainTab('practice')"
+            class="px-5 py-3 rounded-xl font-bold text-sm md:text-base text-slate-700 hover:bg-white/70 transition flex items-center justify-center gap-2"
+          >
+            ✍️ Εξάσκηση (Άλυτες Ασκήσεις)
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Δεδομένα Άσκησης -->
-    <section class="step-card no-print">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
-        <h2 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
-          <span class="w-8 h-8 rounded-lg bg-slate-900 text-white text-sm font-bold inline-flex items-center justify-center">✎</span>
-          Δεδομένα Άσκησης
-        </h2>
-        <button onclick="window.print()" class="px-4 py-2 text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
-          🖨️ Εκτύπωση / Αποθήκευση PDF
-        </button>
-      </div>
+    <!-- ===================================================================== -->
+    <!-- TAB 1: ΛΥΜΕΝΑ ΠΑΡΑΔΕΙΓΜΑΤΑ & ΥΠΟΛΟΓΙΣΤΗΣ                              -->
+    <!-- ===================================================================== -->
+    <div id="solverSection" class="space-y-7">
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-        <div class="lg:col-span-4">
-          <label for="ipInput" class="block text-sm font-bold text-slate-700 mb-1.5">
-            1. Αρχική Διεύθυνση IP Δικτύου
-          </label>
-          <input
-            id="ipInput"
-            type="text"
-            value="192.168.1.0"
-            oninput="autoDetectClass()"
-            placeholder="π.χ. 192.168.1.0"
-            class="mono w-full px-4 py-3 text-base rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none"
-          />
-        </div>
-
-        <div class="lg:col-span-4">
-          <label for="cidrSelect" class="block text-sm font-bold text-slate-700 mb-1.5">
-            2. Αρχική Μάσκα (Κλάση Δικτύου)
-          </label>
-          <select
-            id="cidrSelect"
-            onchange="calculate()"
-            class="mono w-full px-4 py-3 text-base rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none"
-          >
-            <option value="8">Class A — /8 (255.0.0.0)</option>
-            <option value="16">Class B — /16 (255.255.0.0)</option>
-            <option value="24" selected>Class C — /24 (255.255.255.0)</option>
-          </select>
-        </div>
-
-        <div class="lg:col-span-4">
-          <label class="block text-sm font-bold text-slate-700 mb-1.5">
-            3. Τι ζητάει η άσκηση;
-          </label>
-          <div class="grid grid-cols-2 gap-2">
-            <button
-              id="modeSubnetsBtn"
-              type="button"
-              onclick="setMode('subnets')"
-              class="px-3 py-3 text-sm font-bold rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-800 transition"
-            >
-              Αριθμό Υποδικτύων
+      <!-- Δεδομένα Άσκησης -->
+      <section class="step-card no-print">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
+          <h2 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-slate-900 text-white text-sm font-bold inline-flex items-center justify-center">✎</span>
+            Δεδομένα Άσκησης
+          </h2>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="loadPreset('192.168.1.0', 24, 'subnets', 4)" class="px-3 py-1.5 text-xs md:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
+              Παρ. 1: Class C (/24) σε 4 υποδίκτυα
             </button>
-            <button
-              id="modeHostsBtn"
-              type="button"
-              onclick="setMode('hosts')"
-              class="px-3 py-3 text-sm font-bold rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition"
-            >
-              Υπολογιστές (Hosts)
+            <button onclick="loadPreset('192.168.10.0', 24, 'hosts', 25)" class="px-3 py-1.5 text-xs md:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
+              Παρ. 2: Class C (/24) για 25 PC
+            </button>
+            <button onclick="loadPreset('172.16.0.0', 16, 'subnets', 8)" class="px-3 py-1.5 text-xs md:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
+              Παρ. 3: Class B (/16) σε 8 υποδίκτυα
+            </button>
+            <button onclick="loadPreset('10.0.0.0', 8, 'subnets', 4)" class="px-3 py-1.5 text-xs md:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
+              Παρ. 4: Class A (/8) σε 4 υποδίκτυα
+            </button>
+            <button onclick="window.print()" class="px-3.5 py-1.5 text-xs md:text-sm font-semibold rounded-xl bg-slate-800 hover:bg-slate-900 text-white transition">
+              🖨️ PDF
             </button>
           </div>
         </div>
-      </div>
 
-      <div class="mt-6 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-          <label id="targetLabel" for="targetValue" class="text-sm md:text-base font-bold text-slate-800">
-            Πόσα υποδίκτυα θέλουμε να φτιάξουμε;
-          </label>
-          <input
-            id="targetValue"
-            type="number"
-            min="1"
-            value="4"
-            class="mono w-36 px-4 py-2.5 text-base font-bold rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none"
-          />
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div class="lg:col-span-4">
+            <label for="ipInput" class="block text-sm font-bold text-slate-700 mb-1.5">
+              1. Αρχική Διεύθυνση IP Δικτύου
+            </label>
+            <input
+              id="ipInput"
+              type="text"
+              value="192.168.1.0"
+              oninput="autoDetectClass()"
+              placeholder="π.χ. 192.168.1.0"
+              class="mono w-full px-4 py-3 text-base rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none"
+            />
+          </div>
+
+          <div class="lg:col-span-4">
+            <label for="cidrSelect" class="block text-sm font-bold text-slate-700 mb-1.5">
+              2. Αρχική Μάσκα (Κλάση Δικτύου)
+            </label>
+            <select
+              id="cidrSelect"
+              onchange="calculate()"
+              class="mono w-full px-4 py-3 text-base rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none"
+            >
+              <option value="8">Class A — /8 (255.0.0.0)</option>
+              <option value="16">Class B — /16 (255.255.0.0)</option>
+              <option value="24" selected>Class C — /24 (255.255.255.0)</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-4">
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">
+              3. Τι ζητάει η άσκηση;
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                id="modeSubnetsBtn"
+                type="button"
+                onclick="setMode('subnets')"
+                class="px-3 py-3 text-sm font-bold rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-800 transition"
+              >
+                Αριθμό Υποδικτύων
+              </button>
+              <button
+                id="modeHostsBtn"
+                type="button"
+                onclick="setMode('hosts')"
+                class="px-3 py-3 text-sm font-bold rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition"
+              >
+                Υπολογιστές (Hosts)
+              </button>
+            </div>
+          </div>
         </div>
 
-        <button
-          type="button"
-          onclick="calculate()"
-          class="px-7 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-sm transition"
-        >
-          Λύσε την Άσκηση Βήμα-Βήμα
-        </button>
-      </div>
+        <div class="mt-6 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <label id="targetLabel" for="targetValue" class="text-sm md:text-base font-bold text-slate-800">
+              Πόσα υποδίκτυα θέλουμε να φτιάξουμε;
+            </label>
+            <input
+              id="targetValue"
+              type="number"
+              min="1"
+              value="4"
+              class="mono w-36 px-4 py-2.5 text-base font-bold rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none"
+            />
+          </div>
 
-      <div id="errorBox" class="hidden mt-4 p-4 rounded-xl bg-red-50 border border-red-300 text-red-800 text-sm font-medium"></div>
-      <div id="noticeBox" class="hidden mt-4 p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-sm"></div>
-    </section>
+          <button
+            type="button"
+            onclick="calculate()"
+            class="px-7 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-sm transition"
+          >
+            Λύσε την Άσκηση Βήμα-Βήμα
+          </button>
+        </div>
 
-    <!-- Λύση Βήμα-Βήμα -->
-    <main id="solutionArea" class="space-y-7">
+        <div id="errorBox" class="hidden mt-4 p-4 rounded-xl bg-red-50 border border-red-300 text-red-800 text-sm font-medium"></div>
+        <div id="noticeBox" class="hidden mt-4 p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-sm"></div>
+      </section>
 
-      <!-- ΒΗΜΑ 1 -->
+      <!-- Λύση Βήμα-Βήμα -->
+      <main id="solutionArea" class="space-y-7">
+        <section class="step-card">
+          <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-5">
+            <span class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 1</span>
+            <h2 class="text-xl font-bold text-slate-900">Τι έχουμε στην αρχή; (Αναγνώριση Δικτύου)</h2>
+          </div>
+          <div id="step1Content" class="space-y-4 text-slate-700 leading-relaxed text-base"></div>
+        </section>
+
+        <section class="step-card">
+          <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-5">
+            <span class="px-3.5 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 2</span>
+            <h2 class="text-xl font-bold text-slate-900">Πόσα bits «δανειζόμαστε»; (Υπολογισμός n και h)</h2>
+          </div>
+          <div id="step2Content" class="space-y-4 text-slate-700 leading-relaxed text-base"></div>
+        </section>
+
+        <section class="step-card">
+          <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-5">
+            <span class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 3</span>
+            <h2 class="text-xl font-bold text-slate-900">Ποια είναι η Νέα Μάσκα Υποδικτύου;</h2>
+          </div>
+          <div id="step3Content" class="space-y-5 text-slate-700 leading-relaxed text-base"></div>
+        </section>
+
+        <section class="step-card">
+          <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-5">
+            <span class="px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 4</span>
+            <h2 class="text-xl font-bold text-slate-900">Πώς βρίσκουμε τα υποδίκτυα; (Και οι 2 μέθοδοι)</h2>
+          </div>
+          <div id="step4Content" class="space-y-5 text-slate-700 leading-relaxed text-base"></div>
+        </section>
+
+        <section class="step-card">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-5">
+            <div class="flex items-center gap-3">
+              <span class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 5</span>
+              <h2 class="text-xl font-bold text-slate-900">Τελικός Πίνακας Υποδικτύων</h2>
+            </div>
+            <span id="tableSubtitle" class="text-sm font-semibold text-slate-500"></span>
+          </div>
+
+          <p class="text-base text-slate-600 mb-4">
+            Για κάθε υποδίκτυο ισχύει πάντα ο κανόνας:
+            <strong>Πρώτος Υπολογιστής</strong> = Διεύθυνση Δικτύου + 1,
+            <strong>Broadcast</strong> = Επόμενο Δίκτυο − 1,
+            <strong>Τελευταίος Υπολογιστής</strong> = Broadcast − 1.
+          </p>
+
+          <div class="overflow-x-auto border border-slate-300 rounded-xl">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 border-b border-slate-300 text-xs md:text-sm font-bold text-slate-700 uppercase">
+                  <th class="py-3.5 px-4">#</th>
+                  <th class="py-3.5 px-4">Διεύθυνση Υποδικτύου (Network ID)</th>
+                  <th class="py-3.5 px-4">1ος Υπολογιστής (First Host)</th>
+                  <th class="py-3.5 px-4">Τελευταίος Υπολογιστής (Last Host)</th>
+                  <th class="py-3.5 px-4">Εκπομπή (Broadcast)</th>
+                </tr>
+              </thead>
+              <tbody id="subnetsTableBody" class="mono text-sm md:text-base divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+
+          <div id="tableLimitNote" class="hidden mt-4 p-4 rounded-xl bg-slate-100 text-slate-700 text-sm"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: ΕΞΑΣΚΗΣΗ (ΑΛΥΤΕΣ ΑΣΚΗΣΕΙΣ ΜΕ ΣΥΜΠΛΗΡΩΣΗ ΚΕΝΩΝ)                -->
+    <!-- ===================================================================== -->
+    <div id="practiceSection" class="hidden space-y-7">
+
+      <!-- Εκφώνηση Άσκησης & Επιλογή Επιπέδου -->
+      <section class="step-card border-2 border-indigo-200 bg-gradient-to-br from-white to-indigo-50/40">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-5">
+          <div class="flex items-center gap-3">
+            <span class="px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-extrabold tracking-wide">ΕΚΦΩΝΗΣΗ ΑΣΚΗΣΗΣ</span>
+            <h2 class="text-xl font-bold text-slate-900">Δοκίμασε να τη λύσεις μόνος/η σου!</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="practiceClassFilter" onchange="generatePracticeExercise()" class="px-3.5 py-2.5 text-sm font-bold rounded-xl border border-slate-300 bg-white text-slate-800 outline-none">
+              <option value="all">Όλες οι Κλάσεις (Τυχαία)</option>
+              <option value="C" selected>Μόνο Class C (/24)</option>
+              <option value="B">Μόνο Class B (/16)</option>
+              <option value="A">Μόνο Class A (/8)</option>
+            </select>
+            <button
+              type="button"
+              onclick="generatePracticeExercise()"
+              class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm md:text-base shadow-sm transition flex items-center gap-2"
+            >
+              🎲 Νέα Τυχαία Άσκηση
+            </button>
+          </div>
+        </div>
+
+        <div id="practicePromptBox" class="p-5 rounded-2xl bg-white border-2 border-indigo-200 text-slate-900 text-base md:text-lg leading-relaxed shadow-sm">
+          <!-- Γεμίζει δυναμικά -->
+        </div>
+      </section>
+
+      <!-- Βήμα 1 Κενά -->
       <section class="step-card">
         <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-5">
           <span class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 1</span>
-          <h2 class="text-xl font-bold text-slate-900">Τι έχουμε στην αρχή; (Αναγνώριση Δικτύου)</h2>
+          <h2 class="text-xl font-bold text-slate-900">Αναγνώριση Αρχικού Δικτύου</h2>
         </div>
-        <div id="step1Content" class="space-y-4 text-slate-700 leading-relaxed text-base"></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-base">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">1. Σε ποια Κλάση ανήκει η IP;</label>
+            <select id="q_class" class="quiz-input w-full bg-white">
+              <option value="">-- Διάλεξε Κλάση --</option>
+              <option value="Class A">Class A (/8)</option>
+              <option value="Class B">Class B (/16)</option>
+              <option value="Class C">Class C (/24)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">2. Πόσα bits έχει το Δίκτυο στην αρχή;</label>
+            <input id="q_initNetBits" type="number" placeholder="π.χ. 24" class="quiz-input w-full" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">3. Πόσα bits είναι ελεύθερα για Υπολογιστές;</label>
+            <input id="q_initHostBits" type="number" placeholder="π.χ. 8" class="quiz-input w-full" />
+          </div>
+        </div>
       </section>
 
-      <!-- ΒΗΜΑ 2 -->
+      <!-- Βήμα 2 Κενά -->
       <section class="step-card">
         <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-5">
           <span class="px-3.5 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 2</span>
-          <h2 class="text-xl font-bold text-slate-900">Πόσα bits «δανειζόμαστε»; (Υπολογισμός n και h)</h2>
+          <h2 class="text-xl font-bold text-slate-900">Υπολογισμός bits (n και h)</h2>
         </div>
-        <div id="step2Content" class="space-y-4 text-slate-700 leading-relaxed text-base"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-base">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">1. Δανεισμένα bits (n):</label>
+            <input id="q_borrowed" type="number" placeholder="n = ?" class="quiz-input w-full" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">2. Εναπομείναντα bits hosts (h):</label>
+            <input id="q_remHosts" type="number" placeholder="h = ?" class="quiz-input w-full" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">3. Συνολικά Υποδίκτυα (2<sup>n</sup>):</label>
+            <input id="q_totalSubnets" type="number" placeholder="π.χ. 4" class="quiz-input w-full" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">4. Ωφέλιμοι Hosts ανά υποδίκτυο (2<sup>h</sup>−2):</label>
+            <input id="q_usableHosts" type="number" placeholder="π.χ. 62" class="quiz-input w-full" />
+          </div>
+        </div>
       </section>
 
-      <!-- ΒΗΜΑ 3 -->
+      <!-- Βήμα 3 Κενά -->
       <section class="step-card">
         <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-5">
           <span class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 3</span>
-          <h2 class="text-xl font-bold text-slate-900">Ποια είναι η Νέα Μάσκα Υποδικτύου;</h2>
+          <h2 class="text-xl font-bold text-slate-900">Νέα Μάσκα Υποδικτύου</h2>
         </div>
-        <div id="step3Content" class="space-y-5 text-slate-700 leading-relaxed text-base"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-base">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">1. Ποιο είναι το νέο CIDR (χωρίς την κάθετο);</label>
+            <div class="flex items-center gap-2">
+              <span class="mono text-xl font-extrabold text-slate-500">/</span>
+              <input id="q_newCidr" type="number" placeholder="π.χ. 26" class="quiz-input w-full" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">2. Γράψε ολόκληρη τη Νέα Μάσκα (δεκαδικά):</label>
+            <input id="q_newMask" type="text" placeholder="π.χ. 255.255.255.192" class="quiz-input w-full" />
+          </div>
+        </div>
       </section>
 
-      <!-- ΒΗΜΑ 4 -->
+      <!-- Βήμα 4 Κενά -->
       <section class="step-card">
         <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-5">
           <span class="px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 4</span>
-          <h2 class="text-xl font-bold text-slate-900">Πώς βρίσκουμε τα υποδίκτυα; (Και οι 2 μέθοδοι)</h2>
+          <h2 class="text-xl font-bold text-slate-900">Υπολογισμός «Βήματος» (Magic Number)</h2>
         </div>
-        <div id="step4Content" class="space-y-5 text-slate-700 leading-relaxed text-base"></div>
+        <div class="max-w-md">
+          <label id="q_stepLabel" class="block text-sm font-bold text-slate-700 mb-1.5">
+            Ποιο είναι το «Βήμα» (256 − τιμή οκτάδας που αλλάζει);
+          </label>
+          <input id="q_stepSize" type="number" placeholder="π.χ. 64" class="quiz-input w-full" />
+        </div>
       </section>
 
-      <!-- ΒΗΜΑ 5 -->
+      <!-- Βήμα 5 Κενά Πίνακα -->
       <section class="step-card">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-5">
           <div class="flex items-center gap-3">
             <span class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-extrabold tracking-wide">ΒΗΜΑ 5</span>
-            <h2 class="text-xl font-bold text-slate-900">Τελικός Πίνακας Υποδικτύων</h2>
+            <h2 class="text-xl font-bold text-slate-900">Συμπλήρωσε τον Πίνακα Υποδικτύων</h2>
           </div>
-          <span id="tableSubtitle" class="text-sm font-semibold text-slate-500"></span>
+          <span id="practiceTableHint" class="text-sm font-semibold text-slate-500"></span>
         </div>
-
-        <p class="text-base text-slate-600 mb-4">
-          Για κάθε υποδίκτυο ισχύει πάντα ο κανόνας:
-          <strong>Πρώτος Υπολογιστής</strong> = Διεύθυνση Δικτύου + 1,
-          <strong>Broadcast</strong> = Επόμενο Δίκτυο − 1,
-          <strong>Τελευταίος Υπολογιστής</strong> = Broadcast − 1.
-        </p>
 
         <div class="overflow-x-auto border border-slate-300 rounded-xl">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-slate-100 border-b border-slate-300 text-xs md:text-sm font-bold text-slate-700 uppercase">
-                <th class="py-3.5 px-4">#</th>
-                <th class="py-3.5 px-4">Διεύθυνση Υποδικτύου (Network ID)</th>
-                <th class="py-3.5 px-4">1ος Υπολογιστής (First Host)</th>
-                <th class="py-3.5 px-4">Τελευταίος Υπολογιστής (Last Host)</th>
-                <th class="py-3.5 px-4">Εκπομπή (Broadcast)</th>
+                <th class="py-3.5 px-3">#</th>
+                <th class="py-3.5 px-3">Διεύθυνση Υποδικτύου (χωρίς /xx)</th>
+                <th class="py-3.5 px-3">1ος Υπολογιστής (First Host)</th>
+                <th class="py-3.5 px-3">Τελευταίος Υπολογιστής (Last Host)</th>
+                <th class="py-3.5 px-3">Εκπομπή (Broadcast)</th>
               </tr>
             </thead>
-            <tbody id="subnetsTableBody" class="mono text-sm md:text-base divide-y divide-slate-200"></tbody>
+            <tbody id="practiceTableBody" class="mono text-sm divide-y divide-slate-200">
+              <!-- Γεμίζει δυναμικά -->
+            </tbody>
           </table>
         </div>
 
-        <div id="tableLimitNote" class="hidden mt-4 p-4 rounded-xl bg-slate-100 text-slate-700 text-sm"></div>
+        <!-- Κουμπιά Ελέγχου & Αποτέλεσμα -->
+        <div class="mt-6 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onclick="checkPracticeAnswers()"
+              class="px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-sm transition"
+            >
+              ✅ Έλεγχος Απαντήσεων
+            </button>
+            <button
+              type="button"
+              onclick="revealPracticeSolution()"
+              class="px-5 py-3.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm md:text-base transition"
+            >
+              👁️ Εμφάνιση Σωστής Λύσης
+            </button>
+          </div>
+
+          <div id="practiceScoreBox" class="hidden px-5 py-3 rounded-xl font-extrabold text-base"></div>
+        </div>
       </section>
 
-    </main>
+    </div>
+
   </div>
 
   <script>
     let currentMode = 'subnets';
+    let currentPractice = null;
+
+    function switchMainTab(tab) {
+      const solverSec = document.getElementById('solverSection');
+      const practiceSec = document.getElementById('practiceSection');
+      const tabSolverBtn = document.getElementById('tabSolverBtn');
+      const tabPracticeBtn = document.getElementById('tabPracticeBtn');
+
+      if (tab === 'solver') {
+        solverSec.classList.remove('hidden');
+        practiceSec.classList.add('hidden');
+        tabSolverBtn.className = 'px-5 py-3 rounded-xl font-bold text-sm md:text-base bg-blue-600 text-white shadow-sm transition flex items-center justify-center gap-2';
+        tabPracticeBtn.className = 'px-5 py-3 rounded-xl font-bold text-sm md:text-base text-slate-700 hover:bg-white/70 transition flex items-center justify-center gap-2';
+      } else {
+        solverSec.classList.add('hidden');
+        practiceSec.classList.remove('hidden');
+        tabPracticeBtn.className = 'px-5 py-3 rounded-xl font-bold text-sm md:text-base bg-indigo-600 text-white shadow-sm transition flex items-center justify-center gap-2';
+        tabSolverBtn.className = 'px-5 py-3 rounded-xl font-bold text-sm md:text-base text-slate-700 hover:bg-white/70 transition flex items-center justify-center gap-2';
+        if (!currentPractice) {
+          generatePracticeExercise();
+        }
+      }
+    }
 
     function intToIp(num) {
       return [
@@ -707,6 +945,251 @@
       }
     }
 
+    // =========================================================================
+    // ΛΟΓΙΚΗ ΕΞΑΣΚΗΣΗΣ (ΑΛΥΤΕΣ ΑΣΚΗΣΕΙΣ ΜΕ ΚΕΝΑ)
+    // =========================================================================
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function generatePracticeExercise() {
+      const filter = document.getElementById('practiceClassFilter').value;
+      const classes = filter === 'all' ? ['C', 'B', 'A'] : [filter];
+      const chosenClass = classes[randInt(0, classes.length - 1)];
+
+      let ipStr = '';
+      let initCidr = 24;
+      let className = 'Class C';
+
+      if (chosenClass === 'C') {
+        initCidr = 24;
+        className = 'Class C';
+        ipStr = `192.168.${randInt(1, 250)}.0`;
+      } else if (chosenClass === 'B') {
+        initCidr = 16;
+        className = 'Class B';
+        ipStr = `172.${randInt(16, 31)}.0.0`;
+      } else {
+        initCidr = 8;
+        className = 'Class A';
+        ipStr = `${randInt(10, 120)}.0.0.0`;
+      }
+
+      // Επιλέγουμε 2 ή 3 δανεισμένα bits (ώστε να βγαίνουν 4 ή 8 υποδίκτυα — ιδανικό για συμπλήρωση πίνακα!)
+      const borrowedBits = randInt(2, 3);
+      const totalSubnets = Math.pow(2, borrowedBits);
+      const availableHostBits = 32 - initCidr;
+      const remainingHostBits = availableHostBits - borrowedBits;
+      const usableHosts = Math.pow(2, remainingHostBits) - 2;
+      const newCidr = initCidr + borrowedBits;
+      const newMaskInt = cidrToMaskInt(newCidr);
+      const newMaskStr = intToIp(newMaskInt);
+
+      const changedOctetIndex = Math.floor((newCidr - 1) / 8);
+      const octetNames = ['1η οκτάδα', '2η οκτάδα', '3η οκτάδα', '4η οκτάδα'];
+      const newMaskOctets = [
+        (newMaskInt >>> 24) & 255,
+        (newMaskInt >>> 16) & 255,
+        (newMaskInt >>> 8) & 255,
+        newMaskInt & 255
+      ];
+      const stepSize = 256 - newMaskOctets[changedOctetIndex];
+
+      // Τυχαία διατύπωση εκφώνησης (είτε ζητάει υποδίκτυα είτε hosts)
+      const askBySubnets = Math.random() < 0.6;
+      let promptHtml = '';
+      if (askBySubnets) {
+        const requestedSubnets = borrowedBits === 2 ? randInt(3, 4) : randInt(5, 8);
+        promptHtml = `
+          Δίνεται η διεύθυνση δικτύου <span class="mono font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">${ipStr}/${initCidr}</span>.
+          Ζητείται να χωριστεί σε τουλάχιστον <strong>${requestedSubnets} υποδίκτυα</strong>.
+          Συμπλήρωσε τα παρακάτω βήματα και τον πίνακα υποδικτύων.
+        `;
+      } else {
+        // Ζητάμε hosts που να οδηγούν ακριβώς στο ίδιο remainingHostBits
+        const prevCapacity = Math.pow(2, remainingHostBits - 1) - 2;
+        const requestedHosts = prevCapacity + randInt(2, Math.min(20, usableHosts - prevCapacity));
+        promptHtml = `
+          Δίνεται η διεύθυνση δικτύου <span class="mono font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">${ipStr}/${initCidr}</span>.
+          Θέλουμε κάθε υποδίκτυο να χωράει τουλάχιστον <strong>${requestedHosts.toLocaleString('el-GR')} υπολογιστές (hosts)</strong>.
+          Συμπλήρωσε τα παρακάτω βήματα και τον πίνακα υποδικτύων.
+        `;
+      }
+
+      document.getElementById('practicePromptBox').innerHTML = promptHtml;
+      document.getElementById('q_stepLabel').textContent = `Ποιο είναι το «Βήμα» στην ${octetNames[changedOctetIndex]} (256 − ${newMaskOctets[changedOctetIndex]});`;
+
+      // Υπολογισμός σωστών γραμμών πίνακα (δείχνουμε τα πρώτα 4 υποδίκτυα για καθαρότητα)
+      const rowsToFill = Math.min(totalSubnets, 4);
+      document.getElementById('practiceTableHint').textContent =
+        totalSubnets > 4
+          ? `Συμπλήρωσε τα πρώτα 4 από τα ${totalSubnets} υποδίκτυα`
+          : `Συμπλήρωσε και τα ${totalSubnets} υποδίκτυα`;
+
+      const networkInt = ipToInt(ipStr);
+      const blockSize = Math.pow(2, remainingHostBits);
+      const expectedRows = [];
+
+      for (let i = 0; i < rowsToFill; i++) {
+        const subNet = (networkInt + i * blockSize) >>> 0;
+        const subBcast = (subNet + blockSize - 1) >>> 0;
+        const firstHost = (subNet + 1) >>> 0;
+        const lastHost = (subBcast - 1) >>> 0;
+        expectedRows.push({
+          net: intToIp(subNet),
+          first: intToIp(firstHost),
+          last: intToIp(lastHost),
+          bcast: intToIp(subBcast)
+        });
+      }
+
+      currentPractice = {
+        className,
+        initNetBits: initCidr,
+        initHostBits: availableHostBits,
+        borrowedBits,
+        remainingHostBits,
+        totalSubnets,
+        usableHosts,
+        newCidr,
+        newMaskStr,
+        stepSize,
+        rows: expectedRows
+      };
+
+      // Καθαρισμός inputs & κλάσεων ελέγχου
+      const scalarIds = [
+        'q_class', 'q_initNetBits', 'q_initHostBits',
+        'q_borrowed', 'q_remHosts', 'q_totalSubnets', 'q_usableHosts',
+        'q_newCidr', 'q_newMask', 'q_stepSize'
+      ];
+      scalarIds.forEach(id => {
+        const el = document.getElementById(id);
+        el.value = '';
+        el.classList.remove('quiz-correct', 'quiz-wrong');
+      });
+
+      document.getElementById('practiceScoreBox').classList.add('hidden');
+
+      // Δημιουργία κενών γραμμών πίνακα
+      const tbody = document.getElementById('practiceTableBody');
+      tbody.innerHTML = '';
+      for (let i = 0; i < rowsToFill; i++) {
+        const tr = document.createElement('tr');
+        tr.className = i % 2 === 0 ? 'bg-white' : 'bg-slate-50/70';
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-bold text-slate-500">${i + 1}</td>
+          <td class="py-2.5 px-3"><input id="row_${i}_net" type="text" placeholder="x.x.x.x" class="quiz-input w-full text-sm" /></td>
+          <td class="py-2.5 px-3"><input id="row_${i}_first" type="text" placeholder="x.x.x.x" class="quiz-input w-full text-sm" /></td>
+          <td class="py-2.5 px-3"><input id="row_${i}_last" type="text" placeholder="x.x.x.x" class="quiz-input w-full text-sm" /></td>
+          <td class="py-2.5 px-3"><input id="row_${i}_bcast" type="text" placeholder="x.x.x.x" class="quiz-input w-full text-sm" /></td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function normalizeIpInput(val) {
+      // Αφαιρεί τυχόν /xx αν ο μαθητής έγραψε 192.168.1.0/26
+      return val.trim().split('/')[0].trim();
+    }
+
+    function checkField(el, expected, isIp = false) {
+      el.classList.remove('quiz-correct', 'quiz-wrong');
+      const userVal = isIp ? normalizeIpInput(el.value) : el.value.trim();
+      const expStr = String(expected).trim();
+
+      if (userVal !== '' && userVal === expStr) {
+        el.classList.add('quiz-correct');
+        return true;
+      } else {
+        el.classList.add('quiz-wrong');
+        return false;
+      }
+    }
+
+    function checkPracticeAnswers() {
+      if (!currentPractice) return;
+      let correctCount = 0;
+      let totalCount = 0;
+
+      const checks = [
+        [document.getElementById('q_class'), currentPractice.className, false],
+        [document.getElementById('q_initNetBits'), currentPractice.initNetBits, false],
+        [document.getElementById('q_initHostBits'), currentPractice.initHostBits, false],
+        [document.getElementById('q_borrowed'), currentPractice.borrowedBits, false],
+        [document.getElementById('q_remHosts'), currentPractice.remainingHostBits, false],
+        [document.getElementById('q_totalSubnets'), currentPractice.totalSubnets, false],
+        [document.getElementById('q_usableHosts'), currentPractice.usableHosts, false],
+        [document.getElementById('q_newCidr'), currentPractice.newCidr, false],
+        [document.getElementById('q_newMask'), currentPractice.newMaskStr, true],
+        [document.getElementById('q_stepSize'), currentPractice.stepSize, false]
+      ];
+
+      checks.forEach(([el, exp, isIp]) => {
+        totalCount++;
+        if (checkField(el, exp, isIp)) correctCount++;
+      });
+
+      currentPractice.rows.forEach((r, i) => {
+        const rowFields = [
+          [document.getElementById(`row_${i}_net`), r.net],
+          [document.getElementById(`row_${i}_first`), r.first],
+          [document.getElementById(`row_${i}_last`), r.last],
+          [document.getElementById(`row_${i}_bcast`), r.bcast]
+        ];
+        rowFields.forEach(([el, exp]) => {
+          totalCount++;
+          if (checkField(el, exp, true)) correctCount++;
+        });
+      });
+
+      const scoreBox = document.getElementById('practiceScoreBox');
+      scoreBox.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-amber-100', 'text-amber-900');
+
+      if (correctCount === totalCount) {
+        scoreBox.classList.add('bg-emerald-100', 'text-emerald-900');
+        scoreBox.textContent = `🎉 Άριστα! ${correctCount} / ${totalCount} σωστά! Τα έλυσες όλα τέλεια!`;
+      } else {
+        scoreBox.classList.add('bg-amber-100', 'text-amber-900');
+        scoreBox.textContent = `📊 Σκορ: ${correctCount} / ${totalCount} σωστά. Διόρθωσε τα κόκκινα πεδία και ξαναπάτα Έλεγχο!`;
+      }
+    }
+
+    function revealPracticeSolution() {
+      if (!currentPractice) return;
+
+      const fill = (id, val) => {
+        const el = document.getElementById(id);
+        el.value = val;
+        el.classList.remove('quiz-wrong');
+        el.classList.add('quiz-correct');
+      };
+
+      fill('q_class', currentPractice.className);
+      fill('q_initNetBits', currentPractice.initNetBits);
+      fill('q_initHostBits', currentPractice.initHostBits);
+      fill('q_borrowed', currentPractice.borrowedBits);
+      fill('q_remHosts', currentPractice.remainingHostBits);
+      fill('q_totalSubnets', currentPractice.totalSubnets);
+      fill('q_usableHosts', currentPractice.usableHosts);
+      fill('q_newCidr', currentPractice.newCidr);
+      fill('q_newMask', currentPractice.newMaskStr);
+      fill('q_stepSize', currentPractice.stepSize);
+
+      currentPractice.rows.forEach((r, i) => {
+        fill(`row_${i}_net`, r.net);
+        fill(`row_${i}_first`, r.first);
+        fill(`row_${i}_last`, r.last);
+        fill(`row_${i}_bcast`, r.bcast);
+      });
+
+      const scoreBox = document.getElementById('practiceScoreBox');
+      scoreBox.classList.remove('hidden', 'bg-amber-100', 'text-amber-900');
+      scoreBox.classList.add('bg-emerald-100', 'text-emerald-900');
+      scoreBox.textContent = '👁️ Εμφανίστηκε η σωστή λύση. Πάτα «Νέα Τυχαία Άσκηση» για να δοκιμάσεις την επόμενη!';
+    }
+
+    // Αρχικοποίηση
     calculate();
   </script>
 </body>
